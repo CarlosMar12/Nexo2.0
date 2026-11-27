@@ -5,7 +5,7 @@
 |---|---|
 | `tests/test_aceptacion_llm.py` | 5 comprobaciones de entrega (`unittest`, también las ejecuta `pytest`): (a) mensaje vacío → excepción sin llamar a la red, (b) cada pregunta queda en el CSV, (c) 429 permanente → **exactamente 5 intentos**, (d) coste total = tokens de salida × 0,008 / 1000, (e) la clave no está en el repositorio. |
 | `README.md` | Sección «Tema 2: modelo LLM real» (puesta en marcha, piezas, límites, ejemplo, uso de la IA), tablas de estructura y comandos actualizadas, bloque Mermaid con las clases nuevas. Tus respuestas y tu apartado de IA no se han tocado. |
-| `docs/CONCLUSIONES.md` | Plantilla de las 5 conclusiones (precisión, velocidad, tokens, facilidad de uso, robustez) con los hechos del diseño y huecos `[COMPLETAR]` para tus mediciones. |
+| `docs/CONCLUSIONES.md` | Plantilla de las 5 conclusiones (precisión, velocidad, tokens, facilidad de uso, robustez) con los hechos del diseño y las mediciones de la primera ejecución (LLM sin herramientas); la segunda ejecución, con las herramientas del Paso 14, queda como pendiente. |
 
 ## Cómo probarlo
 ```bash

@@ -553,7 +553,7 @@ Cada paso se puede entender y probar por separado. Todos tienen su archivo en `d
 - Solo he podido ejecutar el proyecto con **Python 3.12**; el mínimo 3.10 es una estimación (no uso sintaxis más nueva), no una comprobación.
 - Los precios de `.env.example` son orientativos (de terceros, no de Groq directamente): verifícalos. Sin precios en `.env` la tarifa es la de la guía del curso (solo salida, 0,008 €/1000).
 - Los límites del plan gratuito de Groq cambian: consúltalos en tu consola; NEXO no los conoce, solo reacciona a los `429`/`413`.
-- `docs/CONCLUSIONES.md` tiene huecos `[COMPLETAR]` que solo puedes rellenar con tus mediciones.
+- `docs/CONCLUSIONES.md` está rellenado con la primera ejecución (LLM sin herramientas, datos en `docs/evidencias/`); queda pendiente la segunda ejecución con las herramientas del Paso 14.
 - Falta el **ejercicio 6** de la guía (cuaderno del Tema 2: BPE, softmax, top-k/p): no lo he visto y no está hecho.
 - `docs/diagrama_clases_NEXO.drawio` es el diagrama editable del Nivel 3; `docs/diagrama_clases.png` y el bloque Mermaid del README incluyen también el Tema 2 y el Paso 14.
 
