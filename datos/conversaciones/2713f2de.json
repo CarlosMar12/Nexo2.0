@@ -1,0 +1,15 @@
+{
+  "id": "2713f2de",
+  "mensajes": [
+    {
+      "rol": "usuario",
+      "contenido": "hola",
+      "fecha": "2026-10-20T18:46:12.508307"
+    },
+    {
+      "rol": "asistente",
+      "contenido": "¡Hola! Soy NEXO, ¿en qué te ayudo?",
+      "fecha": "2026-10-20T18:46:12.508420"
+    }
+  ]
+}

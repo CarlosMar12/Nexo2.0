@@ -1,0 +1,140 @@
+{
+  "id": "d090488c",
+  "mensajes": [
+    {
+      "rol": "usuario",
+      "contenido": "hola",
+      "fecha": "2026-10-20T18:43:24.543907"
+    },
+    {
+      "rol": "asistente",
+      "contenido": "¡Hola! Soy NEXO, ¿en qué te ayudo?",
+      "fecha": "2026-10-20T18:43:24.544273"
+    },
+    {
+      "rol": "usuario",
+      "contenido": "pasa 3 euros a JPY",
+      "fecha": "2026-10-20T18:43:35.792937"
+    },
+    {
+      "rol": "herramienta",
+      "contenido": "3 EUR = 483.87 JPY",
+      "fecha": "2026-10-20T18:43:35.794925"
+    },
+    {
+      "rol": "asistente",
+      "contenido": "3 EUR = 483.87 JPY.",
+      "fecha": "2026-10-20T18:43:35.795251"
+    },
+    {
+      "rol": "usuario",
+      "contenido": "pasa 3 euros a JPY y multiplicalo por 3",
+      "fecha": "2026-10-20T18:43:57.839887"
+    },
+    {
+      "rol": "herramienta",
+      "contenido": "3 EUR = 483.87 JPY",
+      "fecha": "2026-10-20T18:43:57.840501"
+    },
+    {
+      "rol": "herramienta",
+      "contenido": "483.87 * 3 = 1451.61",
+      "fecha": "2026-10-20T18:43:57.841059"
+    },
+    {
+      "rol": "asistente",
+      "contenido": "Primero, 3 EUR = 483.87 JPY; después, 483.87 * 3 = 1451.61. ¿Necesitas algo más?",
+      "fecha": "2026-10-20T18:43:57.841140"
+    },
+    {
+      "rol": "usuario",
+      "contenido": "si pasalos a euros",
+      "fecha": "2026-10-20T18:44:11.065349"
+    },
+    {
+      "rol": "asistente",
+      "contenido": "No estoy seguro, ¿puedes reformularlo?",
+      "fecha": "2026-10-20T18:44:11.065516"
+    },
+    {
+      "rol": "usuario",
+      "contenido": "pasa 3 euros a JPY multiplicalo por 3 y luego pasalo a euros",
+      "fecha": "2026-10-20T18:44:37.734434"
+    },
+    {
+      "rol": "herramienta",
+      "contenido": "3 EUR = 483.87 JPY",
+      "fecha": "2026-10-20T18:44:37.735128"
+    },
+    {
+      "rol": "herramienta",
+      "contenido": "483.87 * 3 = 1451.61",
+      "fecha": "2026-10-20T18:44:37.735680"
+    },
+    {
+      "rol": "asistente",
+      "contenido": "Primero, 3 EUR = 483.87 JPY; después, 483.87 * 3 = 1451.61. ¿Necesitas algo más?",
+      "fecha": "2026-10-20T18:44:37.735758"
+    },
+    {
+      "rol": "usuario",
+      "contenido": "pasa 3 euros a JPY multiplicalo por 3 restale",
+      "fecha": "2026-10-20T18:44:59.520063"
+    },
+    {
+      "rol": "herramienta",
+      "contenido": "3 EUR = 483.87 JPY",
+      "fecha": "2026-10-20T18:44:59.520580"
+    },
+    {
+      "rol": "herramienta",
+      "contenido": "483.87 * 3 = 1451.61",
+      "fecha": "2026-10-20T18:44:59.520968"
+    },
+    {
+      "rol": "asistente",
+      "contenido": "Primero, 3 EUR = 483.87 JPY; después, 483.87 * 3 = 1451.61. ¿Necesitas algo más?",
+      "fecha": "2026-10-20T18:44:59.521060"
+    },
+    {
+      "rol": "usuario",
+      "contenido": "pasa 3 euros a JPY multiplicalo por 3 restale 2",
+      "fecha": "2026-10-20T18:45:06.880204"
+    },
+    {
+      "rol": "herramienta",
+      "contenido": "3 EUR = 483.87 JPY",
+      "fecha": "2026-10-20T18:45:06.880749"
+    },
+    {
+      "rol": "herramienta",
+      "contenido": "483.87 * 3 = 1451.61",
+      "fecha": "2026-10-20T18:45:06.881175"
+    },
+    {
+      "rol": "asistente",
+      "contenido": "Primero, 3 EUR = 483.87 JPY; después, 483.87 * 3 = 1451.61. ¿Necesitas algo más?",
+      "fecha": "2026-10-20T18:45:06.881277"
+    },
+    {
+      "rol": "usuario",
+      "contenido": "pasa 3 euros a JPY * 3 restale 2",
+      "fecha": "2026-10-20T18:45:23.745041"
+    },
+    {
+      "rol": "herramienta",
+      "contenido": "3 EUR = 483.87 JPY",
+      "fecha": "2026-10-20T18:45:23.745762"
+    },
+    {
+      "rol": "herramienta",
+      "contenido": "483.87 - 2 = 481.87",
+      "fecha": "2026-10-20T18:45:23.748019"
+    },
+    {
+      "rol": "asistente",
+      "contenido": "Primero, 3 EUR = 483.87 JPY; después, 483.87 - 2 = 481.87. ¿Necesitas algo más?",
+      "fecha": "2026-10-20T18:45:23.748084"
+    }
+  ]
+}

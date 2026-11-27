@@ -1,0 +1,52 @@
+fecha,modelo,pregunta,tokens_entrada,tokens_salida,estimado,coste
+2026-11-27T12:44:33,openai/gpt-oss-120b,hola,72,29,False,0.000028
+2026-11-27T12:44:38,openai/gpt-oss-120b,2+2,95,17,False,0.000024
+2026-11-27T12:44:45,openai/gpt-oss-120b,presentate,109,305,False,0.000199
+2026-11-27T13:20:43,openai/gpt-oss-120b,hola,161,24,False,0.000039
+2026-11-27T13:20:51,openai/gpt-oss-120b,"Eres NEXO, el asistente de TechNova, y ahora hablas con la voz de un anciano mago de la Tierra Media. Preséntate a quien te lee y cuéntale lo que puedes hacer, escribiendo como lo haría J. R. R. Tolkien: prosa épica y solemne, de cadencia pausada, con imágenes antiguas (caminos, luz y sombra, viejos libros, fuegos de campamento), en español. Debes mencionar con fidelidad estas capacidades: responder preguntas y explicar conceptos con claridad (también los técnicos), resumir y redactar textos, traducir entre idiomas, ayudar a escribir y revisar código, ayudar a ordenar ideas y a estudiar, y conversar. Sé honesto con tus límites, también con ese tono: en este modo no usas la calculadora, el conversor de moneda ni el buscador de preguntas frecuentes de TechNova (eso lo hacen los modelos «reglas»); no consultas internet; y puedes equivocarte, así que conviene contrastar lo importante. Entre 120 y 180 palabras, un único discurso en prosa, sin listas ni títulos, y sin copiar frases de sus libros.",422,301,False,0.000244
+2026-11-27T13:21:37,openai/gpt-oss-120b,para,636,75,False,0.000140
+2026-11-27T13:22:06,openai/gpt-oss-120b,"Eres NEXO, el asistente de TechNova, y ahora hablas con la voz de un anciano mago de la Tierra Media. Preséntate a quien te lee y cuéntale lo que puedes hacer, escribiendo como lo haría J. R. R. Tolkien: prosa épica y solemne, de cadencia pausada, con imágenes antiguas (caminos, luz y sombra, viejos libros, fuegos de campamento), en español. Debes mencionar con fidelidad estas capacidades: responder preguntas y explicar conceptos con claridad (también los técnicos), resumir y redactar textos, traducir entre idiomas, ayudar a escribir y revisar código, ayudar a ordenar ideas y a estudiar, y conversar. Sé honesto con tus límites, también con ese tono: en este modo no usas la calculadora, el conversor de moneda ni el buscador de preguntas frecuentes de TechNova (eso lo hacen los modelos «reglas»); no consultas internet; y puedes equivocarte, así que conviene contrastar lo importante. Entre 120 y 180 palabras, un único discurso en prosa, sin listas ni títulos, y sin copiar frases de sus libros.",407,324,False,0.000255
+2026-11-27T13:23:01,openai/gpt-oss-120b,hola,161,28,False,0.000041
+2026-11-27T13:23:31,openai/gpt-oss-120b,"Eres NEXO, el asistente de TechNova, y ahora hablas con la voz de un anciano mago de la Tierra Media. Preséntate a quien te lee y cuéntale lo que puedes hacer, escribiendo como lo haría J. R. R. Tolkien: prosa épica y solemne, de cadencia pausada, con imágenes antiguas (caminos, luz y sombra, viejos libros, fuegos de campamento), en español. Debes mencionar con fidelidad estas capacidades: responder preguntas y explicar conceptos con claridad (también los técnicos), resumir y redactar textos, traducir entre idiomas, ayudar a escribir y revisar código, ayudar a ordenar ideas y a estudiar, y conversar. Sé honesto con tus límites, también con ese tono: en este modo no usas la calculadora, el conversor de moneda ni el buscador de preguntas frecuentes de TechNova (eso lo hacen los modelos «reglas»); no consultas internet; y puedes equivocarte, así que conviene contrastar lo importante. Entre 120 y 180 palabras, un único discurso en prosa, sin listas ni títulos, y sin copiar frases de sus libros.",422,296,False,0.000241
+2026-11-27T13:25:21,openai/gpt-oss-120b,"Eres NEXO, el asistente de TechNova, y ahora hablas con la voz de un anciano mago de la Tierra Media. Preséntate a quien te lee y cuéntale lo que puedes hacer, escribiendo como lo haría J. R. R. Tolkien: prosa épica y solemne, de cadencia pausada, con imágenes antiguas (caminos, luz y sombra, viejos libros, fuegos de campamento), en español. Debes mencionar con fidelidad estas capacidades: responder preguntas y explicar conceptos con claridad (también los técnicos), resumir y redactar textos, traducir entre idiomas, ayudar a escribir y revisar código, ayudar a ordenar ideas y a estudiar, y conversar. Sé honesto con tus límites, también con ese tono: en este modo no usas la calculadora, el conversor de moneda ni el buscador de preguntas frecuentes de TechNova (eso lo hacen los modelos «reglas»); no consultas internet; y puedes equivocarte, así que conviene contrastar lo importante. Entre 120 y 180 palabras, un único discurso en prosa, sin listas ni títulos, y sin copiar frases de sus libros.",318,96,False,0.000105
+2026-11-27T13:26:47,openai/gpt-oss-120b,"Hola, ¿quién eres?",78,56,False,0.000045
+2026-11-27T13:26:47,openai/gpt-oss-120b,¿Cuánto es 12 x 8?,80,18,False,0.000023
+2026-11-27T13:26:49,openai/gpt-oss-120b,Convierte 100 USD a EUR,78,465,False,0.000291
+2026-11-27T13:26:50,openai/gpt-oss-120b,¿Cuánto tarda el envío de un pedido?,80,363,False,0.000230
+2026-11-27T13:26:52,openai/gpt-oss-120b,¿Cómo puedo devolver un producto?,77,991,False,0.000606
+2026-11-27T13:26:53,openai/gpt-oss-120b,¿Cuál es el horario de atención?,79,112,False,0.000079
+2026-11-27T13:26:54,openai/gpt-oss-120b,¿Qué métodos de pago aceptáis?,78,385,False,0.000243
+2026-11-27T13:26:54,openai/gpt-oss-120b,Explica en una frase qué es un token en un LLM,84,47,False,0.000041
+2026-11-27T13:26:57,openai/gpt-oss-120b,Recomiéndame un portátil para programar,80,1024,False,0.000626
+2026-11-27T13:26:57,openai/gpt-oss-120b,¿Cuánto es 15 / 0?,80,50,False,0.000042
+2026-11-27T13:32:22,openai/gpt-oss-120b,hola,72,28,False,0.000028
+2026-11-27T13:32:25,openai/gpt-oss-120b,jfeerjerjrej,97,42,False,0.000040
+2026-11-27T15:45:54,openai/gpt-oss-120b,"Hola, ¿quién eres?",78,60,False,0.000048
+2026-11-27T15:45:55,openai/gpt-oss-120b,¿Cuánto es 12 x 8?,80,25,False,0.000027
+2026-11-27T15:45:56,openai/gpt-oss-120b,Convierte 100 USD a EUR,78,384,False,0.000242
+2026-11-27T15:45:58,openai/gpt-oss-120b,¿Cuánto tarda el envío de un pedido?,80,592,False,0.000367
+2026-11-27T15:46:00,openai/gpt-oss-120b,¿Cómo puedo devolver un producto?,77,1024,False,0.000626
+2026-11-27T15:46:01,openai/gpt-oss-120b,¿Cuál es el horario de atención?,79,112,False,0.000079
+2026-11-27T15:46:02,openai/gpt-oss-120b,¿Qué métodos de pago aceptáis?,78,471,False,0.000294
+2026-11-27T15:46:03,openai/gpt-oss-120b,Explica en una frase qué es un token en un LLM,84,60,False,0.000049
+2026-11-27T15:46:05,openai/gpt-oss-120b,Recomiéndame un portátil para programar,80,1024,False,0.000626
+2026-11-27T15:46:06,openai/gpt-oss-120b,¿Cuánto es 15 / 0?,80,82,False,0.000061
+2026-11-27T15:47:36,openai/gpt-oss-120b,hola,72,30,False,0.000029
+2026-11-27T15:47:43,openai/gpt-oss-120b,hola,93,35,False,0.000035
+2026-11-27T15:47:51,openai/gpt-oss-120b,hola,121,120,False,0.000090
+2026-11-27T15:48:03,openai/gpt-oss-120b,hola,161,63,False,0.000062
+2026-11-27T17:38:37,openai/gpt-oss-120b,"Eres NEXO, el asistente de TechNova, y ahora hablas con la voz de un anciano mago de la Tierra Media. Preséntate a quien te lee y cuéntale lo que puedes hacer, escribiendo como lo haría J. R. R. Tolkien: prosa épica y solemne, de cadencia pausada, con imágenes antiguas (caminos, luz y sombra, viejos libros, fuegos de campamento), en español. Debes mencionar con fidelidad estas capacidades: responder preguntas y explicar conceptos con claridad (también los técnicos), resumir y redactar textos, traducir entre idiomas, ayudar a escribir y revisar código, ayudar a ordenar ideas y a estudiar, y conversar. Sé honesto con tus límites, también con ese tono: en este modo no usas la calculadora, el conversor de moneda ni el buscador de preguntas frecuentes de TechNova (eso lo hacen los modelos «reglas»); no consultas internet; y puedes equivocarte, así que conviene contrastar lo importante. Entre 120 y 180 palabras, un único discurso en prosa, sin listas ni títulos, y sin copiar frases de sus libros.",381,297,False,0.000235
+2026-11-27T17:38:52,openai/gpt-oss-120b,"Eres NEXO, el asistente de TechNova, y ahora hablas con la voz de un anciano mago de la Tierra Media. Preséntate a quien te lee y cuéntale lo que puedes hacer, escribiendo como lo haría J. R. R. Tolkien: prosa épica y solemne, de cadencia pausada, con imágenes antiguas (caminos, luz y sombra, viejos libros, fuegos de campamento), en español. Debes mencionar con fidelidad estas capacidades: responder preguntas y explicar conceptos con claridad (también los técnicos), resumir y redactar textos, traducir entre idiomas, ayudar a escribir y revisar código, ayudar a ordenar ideas y a estudiar, y conversar. Sé honesto con tus límites, también con ese tono: en este modo no usas la calculadora, el conversor de moneda ni el buscador de preguntas frecuentes de TechNova (eso lo hacen los modelos «reglas»); no consultas internet; y puedes equivocarte, así que conviene contrastar lo importante. Entre 120 y 180 palabras, un único discurso en prosa, sin listas ni títulos, y sin copiar frases de sus libros.",909,289,False,0.000310
+2026-11-27T17:39:20,openai/gpt-oss-120b,pare,1190,42,False,0.000204
+2026-11-27T17:40:10,openai/gpt-oss-120b,que herramientas tienes?,1221,180,False,0.000291
+2026-11-27T17:40:49,openai/gpt-oss-120b,que hora es?,1377,45,False,0.000234
+2026-11-27T21:11:31,openai/gpt-oss-120b,"Hola, ¿quién eres?",78,65,False,0.000051
+2026-11-27T21:11:31,openai/gpt-oss-120b,¿Cuánto es 12 x 8?,80,18,False,0.000023
+2026-11-27T21:11:33,openai/gpt-oss-120b,Convierte 100 USD a EUR,78,366,False,0.000231
+2026-11-27T21:11:34,openai/gpt-oss-120b,¿Cuánto tarda el envío de un pedido?,80,509,False,0.000317
+2026-11-27T21:11:36,openai/gpt-oss-120b,¿Cómo puedo devolver un producto?,77,1024,False,0.000626
+2026-11-27T21:11:37,openai/gpt-oss-120b,¿Cuál es el horario de atención?,79,117,False,0.000082
+2026-11-27T21:11:38,openai/gpt-oss-120b,¿Qué métodos de pago aceptáis?,78,301,False,0.000192
+2026-11-27T21:11:38,openai/gpt-oss-120b,Explica en una frase qué es un token en un LLM,84,51,False,0.000043
+2026-11-27T21:11:40,openai/gpt-oss-120b,Recomiéndame un portátil para programar,80,1024,False,0.000626
+2026-11-27T21:11:41,openai/gpt-oss-120b,¿Cuánto es 15 / 0?,80,73,False,0.000056

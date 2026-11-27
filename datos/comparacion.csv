@@ -1,0 +1,185 @@
+pregunta,respuesta_reglas,ms_reglas,respuesta_llm,ms_llm,tokens_entrada_llm,tokens_salida_llm,error_reglas,error_llm
+"Hola, ¿quién eres?","¡Hola! Soy NEXO, ¿en qué te ayudo?",0.7,"¡Hola! Soy ChatGPT, un modelo de inteligencia artificial creado por OpenAI. Estoy aquí para ayudar a responder tus preguntas, conversar sobre distintos temas, ofrecer explicaciones, generar ideas creativas y mucho más. ¿En qué puedo asistirte hoy?",1026.0,78,65,False,False
+¿Cuánto es 12 x 8?,El resultado es 12 * 8 = 96. ¿Necesitas algo más?,0.4,96.,317.7,80,18,False,False
+Convierte 100 USD a EUR,100 USD = 92.00 EUR.,0.5,"Lo siento, pero no tengo acceso a datos en tiempo real, por lo que no puedo proporcionarte el tipo de cambio exacto del día de hoy.  
+
+A modo orientativo, en los últimos meses el tipo de cambio entre el dólar estadounidense (USD) y el euro (EUR) ha rondado aproximadamente **1 USD ≈ 0,90 EUR** (aunque ha variado entre 0,86 EUR y 0,94 EUR dependiendo de la jornada).
+
+Con esa cotización aproximada:
+
+\[
+100\ \text{USD} \times 0,90\ \frac{\text{EUR}}{\text{USD}} \approx 90\ \text{EUR}
+\]
+
+**Qué hacer para obtener la cifra exacta**
+
+1. **Visita una página de tipos de cambio** como:
+   - https://www.xe.com/
+   - https://www.oanda.com/
+   - https://www.investing.com/currencies/usd-eur
+2. **Introduce “USD → EUR” y la cantidad (100)**; la herramienta te mostrará el valor actualizado al instante.
+3. Si necesitas la conversión para una operación bancaria o contable, verifica también la tasa que aplique tu banco o la plataforma de pago, ya que a menudo añaden un pequeño margen o comisión.
+
+Recuerda que los tipos de cambio pueden variar de un minuto a otro, así que siempre es mejor consultar la fuente en tiempo real antes de cerrar cualquier transacción. ¡Espero que esto te sea útil!",1056.1,78,366,False,False
+¿Cuánto tarda el envío de un pedido?,Según nuestra información: Los envíos tardan 24-48 h en península y 3-5 días en islas.,0.2,"El tiempo de envío depende de varios factores, como el destino, el método de envío que elijas y la disponibilidad del producto. A continuación, te doy una guía general:
+
+| **Método de envío** | **Tiempo estimado de entrega** |
+|---------------------|--------------------------------|
+| **Envío estándar**  | 3‑7 días hábiles (dentro del mismo país) |
+| **Envío exprés**    | 1‑3 días hábiles (dentro del mismo país) |
+| **Envío internacional** | 7‑21 días hábiles, dependiendo del país de destino y de los trámites aduaneros |
+| **Entrega en tienda o punto de recogida** | Normalmente dentro de 24‑48 h después de que el pedido se confirme |
+
+### Factores que pueden influir en el plazo
+1. **Ubicación del cliente**: Cuanto más lejano sea el destino, mayor será el tiempo de tránsito.
+2. **Disponibilidad del producto**: Si el artículo está en stock, el proceso de preparación es más rápido. Si necesita ser reabastecido, el plazo puede alargarse.
+3. **Días festivos y fines de semana**: Tanto en el país de origen como en el de destino, los feriados pueden retrasar la entrega.
+4. **Trámites aduaneros** (para envíos internacionales): En algunos casos, la aduana puede demorar la liberación del paquete.
+5. **Eventos extraordinarios**: Situaciones como pandemias, desastres naturales o huelgas pueden afectar los tiempos de envío.
+
+### ¿Cómo obtener una estimación más precisa?
+- **Durante el checkout**: Ingresa tu dirección completa y el sistema mostrará el rango de tiempo estimado según el método de envío que selecciones.
+- **En la página de seguimiento**: Una vez que tu pedido haya sido enviado, recibirás un número de seguimiento que te permitirá ver el progreso en tiempo real.
+- **Contacta al servicio de atención al cliente**: Si necesitas una fecha de entrega específica (por ejemplo, para un evento), podemos intentar priorizar tu envío o recomendarte la opción más rápida disponible.
+
+Si tienes alguna dirección o método de envío en mente, dime y te doy una estimación más concreta. ¡Estoy aquí para ayudarte!",1215.8,80,509,False,False
+¿Cómo puedo devolver un producto?,Según nuestra información: Tienes 30 días para devolver el producto sin dar explicaciones.,0.2,"¡Claro! A continuación tienes una guía paso a paso para devolver un producto de manera sencilla y sin contratiempos:
+
+---
+
+## 1. Verifica que cumples con los requisitos de devolución
+| **Criterio** | **Qué revisar** |
+|--------------|-----------------|
+| **Plazo** | La mayoría de nuestras políticas permiten devoluciones dentro de **30 días** naturales a partir de la fecha de entrega. Algunos productos (electrónicos, ropa interior, etc.) pueden tener un plazo diferente; revisa la página del artículo o tu confirmación de compra. |
+| **Estado del producto** | El artículo debe estar en **perfectas condiciones**, sin usar, con todas sus piezas, accesorios y embalaje original. Si se trata de un producto defectuoso, el plazo puede extenderse. |
+| **Comprobante** | Necesitarás el **número de pedido** y la **factura** (puedes descargarla desde tu cuenta o del correo de confirmación). |
+
+---
+
+## 2. Inicia la solicitud de devolución
+1. **Accede a tu cuenta** en nuestro sitio web o app.  
+2. Ve a **“Mis pedidos”** y selecciona el pedido que contiene el artículo que deseas devolver.  
+3. Haz clic en **“Solicitar devolución”** o **“Devolver artículo”**.  
+4. Selecciona el motivo de la devolución (ej.: “No me quedó bien”, “Producto dañado”, “Cambio de opinión”, etc.).  
+5. Confirma la cantidad y, si corresponde, indica si deseas **reembolso** o **cambio**.
+
+> **Tip:** Si el motivo es “producto defectuoso” o “dañado”, adjunta fotos claras del daño; esto acelera la aprobación.
+
+---
+
+## 3. Elige el método de envío de la devolución
+| **Método** | **Ventajas** | **Coste** |
+|------------|--------------|-----------|
+| **Etiqueta de envío prepagada** (PDF) | Sin costo adicional, fácil de imprimir y pegar. | Gratis (si la devolución es por error nuestro). |
+| **Recogida a domicilio** | Un mensajero pasa a tu casa; ideal si no tienes acceso a una oficina de correos. | Puede tener coste (consultar tarifas). |
+| **Entrega en punto de venta** | Llevar el paquete a la tienda más cercana. | Gratis en la mayoría de los casos. |
+
+1. **Imprime** la etiqueta de envío (si corresponde).  
+2. **Empaqueta** el producto cuidadosamente: usa el embalaje original o uno similar y coloca la etiqueta visible.  
+3. **Cierra** el paquete con cinta adhesiva resistente.  
+
+---
+
+## 4. Envía el paquete
+- **Si usas la etiqueta prepagada:** lleva el paquete a la oficina de correos o al punto de entrega indicado (Ej.: UPS, DHL, Correos).  
+- **Si elegiste recogida:** espera la visita del mensajero según la franja horaria acordada.  
+- **Si vas a una tienda física:** entrega el paquete al personal y solicita el comprobante de recepción.
+
+> **Importante:** Guarda el número de seguimiento (tracking) del envío. Si el paquete se pierde, será más fácil rastrearlo.
+
+---
+
+## 5. Seguimiento y confirmación
+1. **Revisa el estado** de tu devolución en la sección “Mis devoluciones” de tu cuenta.  
+2. Cuando el equipo de logística reciba y verifique el artículo, recibirás una **notificación por email** confirmando la aprobación.  
+3. **Reembolso:** se procesa al método de pago original (tarjeta, PayPal, etc.) y suele tardar entre **3‑7 días hábiles**.  
+4. **Cambio:** se enviará el nuevo artículo una vez que la devolución haya sido aceptada; recibirás también el número de seguimiento del envío nuevo.
+
+---
+
+## 6. Preguntas frecuentes (FAQ)
+
+| **Pregunta** | **Respuesta** |
+|--------------|---------------|
+| *¿Puedo devolver un producto sin abrir?* | Sí, siempre que esté en su embalaje original y sin signos de uso. |
+| *¿Qué pasa si el paquete se pierde en tránsito?* | Con el número de seguimiento podrás abrir un reclamo con la empresa de mensajería; mientras tanto, nuestro equipo te asistirá. |
+| *¿Se me reembolsará el costo de envío?* | Solo si la devolución es por error nuestro (producto defectuoso, descripción incorrecta, etc.). En caso de cambio de opinión, el envío de ida no se reembolsa. |
+| *¿Puedo devolver varios artículos en un solo paquete?* | Sí, siempre",2283.7,77,1024,False,False
+¿Cuál es el horario de atención?,Según nuestra información: Atendemos de lunes a viernes de 9:00 a 18:00.,0.3,"¡Claro! Nuestro horario de atención es de **lunes a viernes, de 9:00 a.m. a 6:00 p.m.** y **sábados, de 10:00 a.m. a 2:00 p.m.**. Los domingos y festivos permanecemos cerrados. Si necesitas asistencia fuera de esos horarios, puedes enviarnos un mensaje y te responderemos lo antes posible.",597.2,79,117,False,False
+¿Qué métodos de pago aceptáis?,"Según nuestra información: Aceptamos tarjeta, Bizum y PayPal.",0.2,"¡Hola! 😊  
+Aceptamos varios métodos de pago para que elijas el que más te convenga:
+
+| Tipo de pago | Detalles |
+|--------------|----------|
+| **Tarjetas de crédito y débito** | Visa, MasterCard, American Express y Discover. Pago seguro mediante pasarela encriptada. |
+| **PayPal** | Solo necesitas tu cuenta de correo asociada. Rápido y sin compartir datos de tarjeta. |
+| **Apple Pay / Google Pay** | Pagos móviles con un solo toque desde tu smartphone o smartwatch. |
+| **Transferencia bancaria** | Disponible para pedidos de gran volumen o facturación corporativa. Te enviamos los datos bancarios al confirmar el pedido. |
+| **Bizum (España)** | Transferencia instantánea a nuestro número de teléfono comercial. |
+| **Criptomonedas** *(opcional)* | Bitcoin, Ethereum y USDT. Se procesa mediante un gateway especializado. |
+| **Pago contra reembolso** | Disponible solo en determinadas regiones y para pedidos bajo un límite de valor. |
+| **Tarjetas regalo / cupones** | Puedes aplicar códigos promocionales o tarjetas de regalo al momento del checkout. |
+
+**¿Alguna duda específica?**  
+Si necesitas saber si un método está disponible en tu país o para un producto concreto, ¡dímelo y te ayudo!",970.3,78,301,False,False
+Explica en una frase qué es un token en un LLM,"No estoy seguro, ¿puedes reformularlo?",0.1,"Un token es la unidad básica de texto (palabra, subpalabra o carácter) que el modelo de lenguaje procesa y representa internamente para generar o comprender lenguaje.",218.1,84,51,False,False
+Recomiéndame un portátil para programar,"No estoy seguro, ¿puedes reformularlo?",0.1,"¡Claro! Elegir un portátil para programar depende de varios factores: el tipo de desarrollo que haces (web, móvil, videojuegos, IA, etc.), tu presupuesto y tus preferencias de sistema operativo. A continuación te presento tres configuraciones recomendadas (una por rango de precio) y algunas consideraciones para que puedas decidir cuál se adapta mejor a tus necesidades.
+
+---
+
+## 1️⃣ Gama de entrada (hasta ~800 USD / 750 €)
+
+### Modelo recomendado  
+**Acer Swift 3 (AMD)**  
+- **CPU:** AMD Ryzen 5 7530U (6 núcleos / 12 hilos, 2.9 GHz base, 4.7 GHz boost)  
+- **RAM:** 8 GB DDR5 (ideal expandir a 16 GB si puedes)  
+- **Almacenamiento:** SSD NVMe 512 GB  
+- **Pantalla:** 14"" Full HD (1920 × 1080) IPS, 100 % sRGB, brillo 300 cd/m²  
+- **GPU:** Gráfica integrada AMD Radeon 700M (suficiente para desarrollo web, apps móviles y algo de IA ligera)  
+- **Batería:** ~10 h de uso mixto  
+- **Peso:** 1.2 kg  
+- **Sistema operativo:** Windows 11 Home (puedes instalar Linux fácilmente)  
+
+### Por qué sirve para programar  
+- **CPU de 6 núcleos** permite compilar proyectos medianos sin problemas.  
+- **SSD NVMe** hace que la carga de entornos, contenedores Docker y máquinas virtuales sea fluida.  
+- **Peso y autonomía** lo hacen ideal para trabajar en cafés, coworkings o en la universidad.  
+- **Precio:** suele rondar los 750 USD/700 €, con buenas ofertas en tiendas online.
+
+### Qué mejorar (si el presupuesto lo permite)  
+- **RAM:** 16 GB es el punto de referencia para multitarea intensiva (IDE + Docker + navegadores).  
+- **Pantalla:** Si pasas muchas horas frente a ella, una pantalla con mayor brillo y cobertura de color (p.ej. 90 % DCI‑P3) será más cómoda.
+
+---
+
+## 2️⃣ Gama media (800 – 1,500 USD / 750 – 1,300 €)
+
+### Modelo recomendado  
+**Dell XPS 13 (2024) – Intel**  
+- **CPU:** Intel Core i7‑1470P (12 núcleos, 4 GHz base, 5.3 GHz boost)  
+- **RAM:** 16 GB LPDDR5 (3200 MHz)  
+- **Almacenamiento:** SSD NVMe 1 TB  
+- **Pantalla:** 13.4"" 3.5K OLED (3456 × 2160) 100 % DCI‑P3, 400 nits, toque opcional  
+- **GPU:** Gráfica integrada Intel Iris Xe (más que suficiente para UI/UX, desarrollo móvil y entrenamiento de modelos ligeros)  
+- **Batería:** 12 h (según uso) + carga rápida 65 W  
+- **Peso:** 1.2 kg  
+- **Sistema operativo:** Windows 11 Pro (compatible con WSL2) o puedes comprar la versión “Developer Edition” con Ubuntu preinstalado.
+
+### Por qué sirve para programar  
+- **CPU de alta frecuencia** y arquitectura híbrida (Performance + Efficiency cores) acelera compilaciones y pruebas unitarias.  
+- **16 GB de RAM** garantizan que puedas ejecutar varias máquinas virtuales, contenedores Docker y navegadores sin “swap”.  
+- **Pantalla OLED** ofrece colores precisos y gran contraste, ideal si trabajas con diseño UI o revisas gráficos.  
+- **Chasis premium** y teclado de alta calidad (retroiluminado, recorrido cómodo) mejoran la ergonomía.  
+- **Excelente soporte** (garantía, repuestos) y opciones de actualización de RAM/SSD.
+
+### Qué mejorar (si lo necesitas)  
+- **GPU discreta:** Si vas a hacer desarrollo de videojuegos o entrenamiento profundo de IA, una laptop con GPU dedicada (RTX 3050/4060) sería más adecuada.  
+- **Puertos:** El XPS 13 tiene puertos limitados (2× Thunderbolt 4, 1× micro‑SD). Un hub USB‑C de buena calidad es esencial.
+
+---
+
+## 3️⃣ Gama alta / workstation (más de 1,500 USD / 1,300 €)
+
+### Modelo recomendado  
+**Lenovo ThinkPad X1 Extreme Gen 6**",2426.3,80,1024,False,False
+¿Cuánto es 15 / 0?,No he podido completar la operación. Error: No se puede dividir entre 0,0.1,"Dividir cualquier número entre cero no está definido en matemáticas. En otras palabras, la expresión **15 ÷ 0** no tiene un valor numérico válido. Si necesitas trabajar con una expresión que implique una división, deberías asegurarte de que el divisor sea distinto de cero.",316.7,80,73,False,False

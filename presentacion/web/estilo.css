@@ -1,0 +1,189 @@
+:root {
+  --fondo: #f4f6ff; --panel: #ffffff; --borde: #d5dbf0; --texto: #1c2233; --suave: #6b7390;
+  --azul: #5b7cfa; --azul-osc: #3a54b4; --marino: #1b2559; --verde: #35c46b; --naranja: #ffb020; --rojo: #c62828;
+  --burbuja-usuario: #e3e9ff; --burbuja-bot: #f1f3f9; --ojo: #ffffff;
+  --robot: #2f7df6; --robot-osc: #1746a2; --robot-antena: #a9c8ff;
+  --piedra: #8d9097; --piedra-osc: #4f525a; --piedra-luz: #b4b7be; --piedra-hueco: #1f2127;
+  --mago-tunica: #8a8e96; --mago-barba: #d3d6db; --mago-sombra: #666a72; --mago-borde: #4a4f5c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #12162a; --panel: #1b2038; --borde: #2f3659; --texto: #e6e9f7; --suave: #9aa3c7;
+    --burbuja-usuario: #2a3566; --burbuja-bot: #252b4a; --marino: #dfe5ff; --ojo: #f3f5ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font-feature-settings: "calt" 0, "liga" 0; background: var(--fondo); color: var(--texto); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.app { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 16px; height: 100%; padding: 16px; max-width: 1100px; margin: 0 auto; }
+
+/* ---------- lateral ---------- */
+.lateral { background: var(--panel); border: 1px solid var(--borde); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+.avatar { width: 100%; max-width: 220px; margin: 0 auto; }
+.avatar svg { width: 100%; height: auto; display: block; overflow: visible; }
+.etiqueta { text-align: center; font-weight: 700; color: var(--azul-osc); margin: 0 0 12px; min-height: 1.5em; }
+.lateral label { font-size: 13px; color: var(--suave); margin-top: 4px; }
+.lateral select, .lateral button { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--borde); background: var(--fondo); color: var(--texto); font: inherit; }
+.lateral button { cursor: pointer; margin-top: 6px; }
+.lateral button:hover:not(:disabled) { border-color: var(--azul); }
+.uso { font-size: 12px; color: var(--suave); margin: 10px 0 0; }
+
+/* ---------- chat ---------- */
+.lateral, .chat { min-width: 0; }
+.chat { background: var(--panel); border: 1px solid var(--borde); border-radius: 16px; display: flex; flex-direction: column; min-height: 0; }
+.registro { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.msg { max-width: 82%; padding: 9px 13px; border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg .quien { display: block; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .7; margin-bottom: 2px; }
+.msg.usuario { align-self: flex-end; background: var(--burbuja-usuario); border-bottom-right-radius: 4px; }
+.msg.bot { align-self: flex-start; background: var(--burbuja-bot); border-bottom-left-radius: 4px; }
+.nota, .error { align-self: flex-start; font-size: 13px; color: var(--suave); font-style: italic; margin: 0; }
+.error { color: var(--rojo); font-style: normal; font-weight: 600; }
+#formulario { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--borde); }
+#entrada { flex: 1; min-width: 0; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--borde); background: var(--fondo); color: var(--texto); font: inherit; }
+#entrada:focus, select:focus, button:focus-visible { outline: 2px solid var(--azul); outline-offset: 1px; }
+#enviar { padding: 0 20px; border: 0; border-radius: 12px; background: var(--azul); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+#enviar:hover:not(:disabled) { background: var(--azul-osc); }
+button:disabled, input:disabled, select:disabled { opacity: .55; cursor: not-allowed; }
+.aviso-js { padding: 16px; color: var(--rojo); }
+
+/* ---------- figuras: robot azul (reglas), piedra hueca (eco) y mago (llm) ---------- */
+.fig { display: none; }
+[data-modelo="reglas"] .robot, [data-modelo="eco"] .piedra, [data-modelo="llm"] .mago { display: inline; }
+.robot { animation: flotar 4s ease-in-out infinite; }
+.robot *, .piedra *, .mago * { transform-box: fill-box; transform-origin: center; }
+.cabeza { fill: var(--robot); stroke: var(--robot-osc); stroke-width: 3; }
+.cuerpo, .mastil { fill: var(--robot-osc); stroke: var(--robot-osc); }
+.mastil { stroke-width: 3; }
+.antena { fill: var(--robot-antena); stroke: var(--robot-osc); stroke-width: 2; }
+.globo { fill: var(--ojo); stroke: var(--robot-osc); stroke-width: 2; }
+.pupila { fill: #1b2559; }
+.cejas line { stroke: #1b2559; stroke-width: 3; stroke-linecap: round; }
+.boca { fill: none; stroke: #1b2559; stroke-width: 3; stroke-linecap: round; }
+.boca.asombro, .boca.habla { fill: #1b2559; }
+.burbujas circle { fill: var(--ojo); stroke: var(--robot-osc); stroke-width: 2; }
+.onda { fill: none; stroke: var(--verde); stroke-width: 3; stroke-linecap: round; }
+
+/* por defecto solo se ve la sonrisa; cada estado enciende lo suyo */
+.cejas, .burbujas, .ondas, .boca.asombro, .boca.habla { opacity: 0; }
+
+[data-estado="reposo"] .ojo { animation: parpadeo 4.2s infinite; }
+
+[data-estado="pensando"] .sonrisa { opacity: 0; }
+[data-estado="pensando"] .asombro, [data-estado="pensando"] .cejas, [data-estado="pensando"] .burbujas { opacity: 1; }
+[data-estado="pensando"] .pupila { animation: orbita 1.8s linear infinite; }
+[data-estado="pensando"] .antena { animation: antena 0.9s steps(1) infinite; }
+[data-estado="pensando"] .b1 { animation: burbuja1 2s infinite; }
+[data-estado="pensando"] .b2 { animation: burbuja2 2s infinite; }
+[data-estado="pensando"] .b3 { animation: burbuja3 2s infinite; }
+
+[data-estado="hablando"] .sonrisa { opacity: 0; }
+[data-estado="hablando"] .habla { opacity: 1; animation: hablar .42s ease-in-out infinite; }
+[data-estado="hablando"] .ondas { opacity: 1; }
+[data-estado="hablando"] .onda.o1 { animation: onda 0.6s ease-in-out infinite; }
+[data-estado="hablando"] .onda.o2 { animation: onda 0.6s ease-in-out infinite .3s; }
+[data-estado="hablando"] .antena { fill: var(--verde); }
+[data-estado="hablando"] .pupila { animation: mirar 1.4s ease-in-out infinite; }
+
+/* piedra hueca: la voz sale por el hueco y se repite como un eco */
+.roca { fill: var(--piedra); stroke: var(--piedra-osc); stroke-width: 3; stroke-linejoin: round; }
+.roca-luz { fill: var(--piedra-luz); opacity: .55; }
+.grieta { fill: none; stroke: var(--piedra-osc); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+.cavidad { fill: var(--piedra-hueco); stroke: var(--piedra-osc); stroke-width: 3; }
+.cavidad-fondo { fill: #2f323b; }
+.cavidad-brillo { fill: #565b69; opacity: .55; }
+.labio { fill: none; stroke: var(--piedra-luz); stroke-width: 3; stroke-linecap: round; opacity: .55; }
+.globo-p { fill: #eceef2; stroke: var(--piedra-osc); stroke-width: 2; }
+.pupila-p { fill: #1f2127; }
+.polvo circle { fill: var(--piedra-luz); }
+.eco { fill: none; stroke: #8fb4ff; stroke-width: 3; }
+.ecos, .polvo { opacity: 0; }
+.piedra { animation: flotar 5s ease-in-out infinite; }
+[data-estado="reposo"] .piedra .cavidad-brillo { animation: brillo-hueco 3.6s ease-in-out infinite; }
+[data-estado="pensando"] .piedra .roca, [data-estado="pensando"] .piedra .grieta, [data-estado="pensando"] .piedra .cavidad { animation: temblor .35s linear infinite; }
+[data-estado="pensando"] .piedra .pupila-p { animation: orbita-p 1.8s linear infinite; }
+[data-estado="pensando"] .piedra .polvo { opacity: 1; }
+[data-estado="pensando"] .piedra .d1 { animation: polvo 1.8s ease-out infinite; }
+[data-estado="pensando"] .piedra .d2 { animation: polvo 1.8s ease-out infinite .6s; }
+[data-estado="pensando"] .piedra .d3 { animation: polvo 1.8s ease-out infinite 1.2s; }
+[data-estado="hablando"] .piedra .ecos { opacity: 1; }
+[data-estado="hablando"] .piedra .eco { animation: eco 1.5s ease-out infinite; }
+[data-estado="hablando"] .piedra .e2 { animation-delay: .5s; }
+[data-estado="hablando"] .piedra .e3 { animation-delay: 1s; }
+[data-estado="hablando"] .piedra .cavidad-fondo { animation: hablar-hueco .5s ease-in-out infinite; }
+[data-estado="hablando"] .piedra .cavidad-brillo { opacity: 1; fill: #8fb4ff; animation: hablar-hueco .5s ease-in-out infinite; }
+
+/* mago: túnica y sombrero cambian de blanco (temperatura 0) a gris (temperatura 1) con --mago-* (los pone nexo.js) */
+.tunica, .sombrero { fill: var(--mago-tunica); stroke: var(--mago-borde); stroke-width: 2.5; stroke-linejoin: round; }
+.manga-borde { fill: none; stroke: var(--mago-borde); stroke-width: 17; stroke-linecap: round; }
+.manga { fill: none; stroke: var(--mago-tunica); stroke-width: 13; stroke-linecap: round; }
+.cinta { fill: var(--mago-sombra); stroke: var(--mago-borde); stroke-width: 1.2; }
+.barba { fill: var(--mago-barba); stroke: var(--mago-borde); stroke-width: 2.5; stroke-linejoin: round; }
+.bigote { fill: var(--mago-barba); stroke: var(--mago-borde); stroke-width: 2; stroke-linejoin: round; }
+.cara { fill: #f1d3b8; stroke: var(--mago-borde); stroke-width: 2.5; }
+.mano { fill: #f1d3b8; stroke: var(--mago-borde); stroke-width: 2; }
+.nariz { fill: none; stroke: #c99a79; stroke-width: 2.4; stroke-linecap: round; }
+.globo-m { fill: #fff; } .pupila-m { fill: #1b2559; }
+.cejas-m path { fill: none; stroke: var(--mago-barba); stroke-width: 3.4; stroke-linecap: round; filter: drop-shadow(0 0 1px var(--mago-borde)); }
+.boca.habla-m { fill: #5a2a2a; stroke: none; opacity: 0; }
+.baston { stroke: #6b4a2b; stroke-width: 6; stroke-linecap: round; }
+.orbe { fill: #dff0ff; stroke: #7fb0e8; stroke-width: 2; }
+.halo { fill: #bfe0ff; opacity: .28; }
+.chispas circle { fill: #fff6bf; }
+.chispas { opacity: 0; }
+.mago { animation: flotar 4.5s ease-in-out infinite; }
+[data-estado="reposo"] .mago .halo { animation: latido 3.6s ease-in-out infinite; }
+[data-estado="pensando"] .mago .chispas { opacity: 1; animation: girar 2.2s linear infinite; }
+[data-estado="pensando"] .mago .halo { animation: latido .9s ease-in-out infinite; }
+[data-estado="pensando"] .mago .cejas-m { transform: translateY(-3px); }
+[data-estado="pensando"] .mago .pupila-m { animation: mirar-arriba 2.4s ease-in-out infinite; }
+[data-estado="hablando"] .mago .boca.habla-m { opacity: 1; animation: hablar .5s ease-in-out infinite; }
+[data-estado="hablando"] .mago .chispas { opacity: 1; animation: chispear .8s ease-in-out infinite; }
+[data-estado="hablando"] .mago .halo { animation: latido .6s ease-in-out infinite; opacity: .5; }
+[data-estado="hablando"] .mago .orbe { fill: #fffbe0; }
+
+@keyframes brillo-hueco { 0%, 100% { opacity: .3; } 50% { opacity: .7; } }
+@keyframes temblor { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-1.5px); } 75% { transform: translateX(1.5px); } }
+@keyframes orbita-p { 0% { transform: translate(4px, 0); } 25% { transform: translate(0, 3px); } 50% { transform: translate(-4px, 0); } 75% { transform: translate(0, -3px); } 100% { transform: translate(4px, 0); } }
+@keyframes polvo { 0% { opacity: 0; transform: translateY(14px); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes eco { 0% { opacity: .85; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
+@keyframes hablar-hueco { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+@keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes chispear { 0%, 100% { opacity: .2; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.25); } }
+@keyframes mirar-arriba { 0%, 100% { transform: translate(-1px, -1px); } 50% { transform: translate(1px, -2px); } }
+@keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes parpadeo { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+@keyframes orbita { 0% { transform: translate(8px, 0); } 25% { transform: translate(0, 5px); } 50% { transform: translate(-8px, 0); } 75% { transform: translate(0, -5px); } 100% { transform: translate(8px, 0); } }
+@keyframes mirar { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(2px); } }
+@keyframes antena { 0% { fill: #ffb020; } 50% { fill: #ffd666; } }
+@keyframes burbuja1 { 0% { opacity: 0; } 10%, 100% { opacity: 1; } }
+@keyframes burbuja2 { 0%, 35% { opacity: 0; } 45%, 100% { opacity: 1; } }
+@keyframes burbuja3 { 0%, 65% { opacity: 0; } 75%, 100% { opacity: 1; } }
+@keyframes hablar { 0%, 100% { transform: scaleY(.25); } 30% { transform: scaleY(1); } 55% { transform: scaleY(.4); } 80% { transform: scaleY(.9); } }
+@keyframes onda { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .robot, .robot *, .piedra, .piedra *, .mago, .mago * { animation: none !important; }
+}
+@media (max-width: 760px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; padding: 10px; gap: 10px; }
+  .lateral { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 12px; row-gap: 4px; align-items: center; padding: 10px 12px; }
+  .lateral > * { grid-column: 2; }
+  .lateral > .avatar { grid-column: 1; grid-row: 1 / span 6; max-width: 104px; }
+  .etiqueta { grid-column: 1 !important; grid-row: 7; margin: 0; font-size: 13px; }
+  .lateral label { margin-top: 0; }
+  .lateral select, .lateral button { padding: 6px 10px; }
+  .uso { margin: 2px 0 0; }
+  .registro { padding: 12px; }
+}
+
+/* ---------- modo admin (3 clics sobre el personaje) ---------- */
+.admin { margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--azul); border-radius: 12px; display: flex; flex-direction: column; gap: 4px; }
+.admin[hidden], #voz[hidden] { display: none; }
+.admin h2 { margin: 0 0 2px; font-size: 14px; }
+.admin h2 small { font-weight: 400; color: var(--suave); }
+.admin output { font-weight: 700; color: var(--azul-osc); margin-left: 4px; }
+.admin input[type="range"] { width: 100%; accent-color: var(--azul); }
+.admin input[type="number"] { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--borde); background: var(--fondo); color: var(--texto); font: inherit; }
+.escala { display: flex; justify-content: space-between; font-size: 11px; color: var(--suave); margin: 0 0 4px; }
+.avatar.admin-posible { cursor: pointer; }

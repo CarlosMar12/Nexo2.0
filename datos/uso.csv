@@ -1,0 +1,61 @@
+fecha,herramienta,argumentos,exito,milisegundos
+2026-10-19T22:21:51,calculadora,"{'a': 3, 'b': 79.9, 'operacion': '*'}",True,0.04
+2026-10-19T22:22:09,conversor_moneda,"{'cantidad': 250, 'origen': 'USD', 'destino': 'EUR'}",True,0.1
+2026-10-19T22:22:20,buscador_faq,{'pregunta': 'cuánto tarda el envío?'},True,0.03
+2026-10-19T22:22:59,calculadora,"{'a': 12, 'b': 8, 'operacion': '+'}",True,0.01
+2026-10-19T22:23:07,calculadora,"{'a': 5, 'b': 6, 'operacion': '*'}",True,0.01
+2026-10-19T22:23:13,calculadora,"{'a': 10, 'b': 0, 'operacion': '/'}",False,0.03
+2026-10-19T22:23:39,conversor_moneda,"{'cantidad': 100, 'origen': 'GBP', 'destino': 'EUR'}",True,0.03
+2026-10-19T22:24:04,conversor_moneda,"{'cantidad': 100, 'origen': 'JPY', 'destino': 'GBP'}",True,0.02
+2026-10-19T22:25:16,conversor_moneda,"{'cantidad': 100, 'origen': 'GBP', 'destino': 'EUR'}",True,0.03
+2026-10-19T22:25:31,conversor_moneda,"{'cantidad': 100, 'origen': 'JPY', 'destino': 'GBP'}",True,0.03
+2026-10-19T22:26:01,conversor_moneda,"{'cantidad': 100, 'origen': 'GBP', 'destino': 'EUR'}",True,0.03
+2026-10-19T22:26:29,conversor_moneda,"{'cantidad': 100, 'origen': 'JPY', 'destino': 'EUR'}",True,0.02
+2026-10-19T22:27:09,buscador_faq,{'pregunta': 'qué métodos de pago aceptáis?'},True,0.04
+2026-10-19T22:28:52,conversor_moneda,"{'cantidad': 100, 'origen': 'USD', 'destino': 'EUR'}",True,0.02
+2026-10-19T22:28:52,calculadora,"{'a': 92, 'b': 3, 'operacion': '*'}",True,0.02
+2026-10-20T18:43:35,conversor_moneda,"{'cantidad': 3, 'origen': 'EUR', 'destino': 'JPY'}",True,0.2
+2026-10-20T18:43:57,conversor_moneda,"{'cantidad': 3, 'origen': 'EUR', 'destino': 'JPY'}",True,0.02
+2026-10-20T18:43:57,calculadora,"{'a': 483.87, 'b': 3, 'operacion': '*'}",True,0.03
+2026-10-20T18:44:37,conversor_moneda,"{'cantidad': 3, 'origen': 'EUR', 'destino': 'JPY'}",True,0.02
+2026-10-20T18:44:37,calculadora,"{'a': 483.87, 'b': 3, 'operacion': '*'}",True,0.03
+2026-10-20T18:44:59,conversor_moneda,"{'cantidad': 3, 'origen': 'EUR', 'destino': 'JPY'}",True,0.02
+2026-10-20T18:44:59,calculadora,"{'a': 483.87, 'b': 3, 'operacion': '*'}",True,0.01
+2026-10-20T18:45:06,conversor_moneda,"{'cantidad': 3, 'origen': 'EUR', 'destino': 'JPY'}",True,0.02
+2026-10-20T18:45:06,calculadora,"{'a': 483.87, 'b': 3, 'operacion': '*'}",True,0.02
+2026-10-20T18:45:23,conversor_moneda,"{'cantidad': 3, 'origen': 'EUR', 'destino': 'JPY'}",True,0.05
+2026-10-20T18:45:23,calculadora,"{'a': 483.87, 'b': 2, 'operacion': '-'}",True,0.02
+2026-10-20T18:45:50,buscador_faq,{'pregunta': 'pago'},True,0.03
+2026-10-20T18:45:58,buscador_faq,{'pregunta': 'horario'},True,0.03
+2026-10-20T18:46:05,buscador_faq,{'pregunta': 'envio'},True,0.02
+2026-10-20T18:49:53,buscador_faq,{'pregunta': 'horario'},True,0.03
+2026-10-20T18:50:25,conversor_moneda,"{'cantidad': 250, 'origen': 'USD', 'destino': 'EUR'}",True,0.03
+2026-10-20T18:50:42,conversor_moneda,"{'cantidad': 250, 'origen': 'USD', 'destino': 'EUR'}",True,0.02
+2026-10-20T18:50:44,conversor_moneda,"{'cantidad': 250, 'origen': 'USD', 'destino': 'EUR'}",True,0.02
+2026-10-20T18:50:46,conversor_moneda,"{'cantidad': 250, 'origen': 'USD', 'destino': 'EUR'}",True,0.02
+2026-10-20T18:50:57,conversor_moneda,"{'cantidad': 250, 'origen': 'USD', 'destino': 'EUR'}",True,0.02
+2026-10-20T18:50:59,conversor_moneda,"{'cantidad': 250, 'origen': 'USD', 'destino': 'EUR'}",True,0.02
+2026-10-20T18:51:00,conversor_moneda,"{'cantidad': 250, 'origen': 'USD', 'destino': 'EUR'}",True,0.02
+2026-10-20T18:51:01,conversor_moneda,"{'cantidad': 250, 'origen': 'USD', 'destino': 'EUR'}",True,0.02
+2026-10-20T18:51:03,conversor_moneda,"{'cantidad': 250, 'origen': 'USD', 'destino': 'EUR'}",True,0.02
+2026-10-20T18:53:40,conversor_moneda,"{'cantidad': 250, 'origen': 'USD', 'destino': 'EUR'}",True,0.03
+2026-10-20T18:53:42,conversor_moneda,"{'cantidad': 250, 'origen': 'USD', 'destino': 'EUR'}",True,0.03
+2026-10-20T18:53:43,conversor_moneda,"{'cantidad': 250, 'origen': 'USD', 'destino': 'EUR'}",True,0.02
+2026-10-20T18:53:45,conversor_moneda,"{'cantidad': 250, 'origen': 'USD', 'destino': 'EUR'}",True,0.02
+2026-10-20T18:55:36,buscador_faq,{'pregunta': 'pago'},True,0.03
+2026-10-20T18:55:38,buscador_faq,{'pregunta': 'pago'},True,0.05
+2026-10-20T18:55:40,buscador_faq,{'pregunta': 'pago'},True,0.02
+2026-10-20T18:55:42,buscador_faq,{'pregunta': 'pago'},True,0.03
+2026-10-20T18:55:49,conversor_moneda,"{'cantidad': 3, 'origen': 'USD', 'destino': 'EUR'}",True,0.04
+2026-10-20T19:05:17,conversor_moneda,"{'cantidad': 1, 'origen': 'USD', 'destino': 'EUR'}",True,0.24
+2026-10-20T19:05:17,conversor_moneda,"{'cantidad': 20, 'origen': 'USD', 'destino': 'EUR'}",True,0.03
+2026-10-20T19:05:17,conversor_moneda,"{'cantidad': 250, 'origen': 'USD', 'destino': 'EUR'}",True,0.02
+2026-10-20T19:05:17,buscador_faq,"{'pregunta': 'Sin embargo, debes tener en cuenta que esta conversión solo sirve como referencia para comparar precios. El importe definitivo puede variar según el tipo de cambio que aplique tu banco o la entidad emisora de tu tarjeta en el momento del pago.'}",True,0.12
+2026-10-20T19:05:17,buscador_faq,"{'pregunta': 'Además, si compras el monitor en una tienda estadounidense y lo envías a España, podrían aplicarse gastos de envío, impuestos, posibles aranceles y comisiones por pagar en una moneda diferente del euro. Por eso, aunque el precio convertido parezca más económico, es importante calcular el coste final antes de tomar una decisión.'}",True,0.12
+2026-10-20T19:10:23,conversor_moneda,"{'cantidad': 3, 'origen': 'EUR', 'destino': 'GBP'}",True,0.13
+2026-11-27T12:43:06,calculadora,"{'a': 2, 'b': 2, 'operacion': '+'}",True,0.04
+2026-11-27T13:20:27,calculadora,"{'a': 2, 'b': 2, 'operacion': '+'}",True,0.05
+2026-11-27T13:22:44,calculadora,"{'a': 2, 'b': 2, 'operacion': '+'}",True,0.01
+2026-11-27T17:31:52,conversor_moneda,"{'cantidad': 2000, 'origen': 'JPY', 'destino': 'EUR'}",True,0.09
+2026-11-27T17:32:06,calculadora,"{'a': 2, 'b': 2, 'operacion': '+'}",True,0.07
+2026-11-27T17:38:16,calculadora,"{'a': 2, 'b': 2, 'operacion': '+'}",True,0.02

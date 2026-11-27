@@ -1,0 +1,60 @@
+{
+  "id": "e328f6b9",
+  "mensajes": [
+    {
+      "rol": "asistente",
+      "contenido": "[Resumen de 7 mensajes anteriores] Temas: hola; horaio; horario; Por último, una duda de precios.; Por último, una duda de precios.; Por último, una duda de precios.; Por último, una duda de precios.; Por último, una duda de precios.; Por último, una duda de precios.",
+      "fecha": "2026-10-20T18:51:01.928221"
+    },
+    {
+      "rol": "asistente",
+      "contenido": "250 USD = 230.00 EUR.",
+      "fecha": "2026-10-20T18:50:59.374112"
+    },
+    {
+      "rol": "usuario",
+      "contenido": "Por último, una duda de precios. Vi el monitor a 250 dólares en una web americana y en su tienda está en euros, así que no sé cuál me conviene más. ¿Me podrían convertir 250 dólares a euros para comparar? Y si compro tres auriculares de 45 euros cada uno, ¿cuánto pagaría en total? Perdón por tantas preguntas, pero prefiero tener todo claro antes de decidirme y volver a comprar en TechNova.",
+      "fecha": "2026-10-20T18:51:00.672713"
+    },
+    {
+      "rol": "herramienta",
+      "contenido": "250 USD = 230.00 EUR",
+      "fecha": "2026-10-20T18:51:00.673325"
+    },
+    {
+      "rol": "asistente",
+      "contenido": "250 USD = 230.00 EUR.",
+      "fecha": "2026-10-20T18:51:00.673514"
+    },
+    {
+      "rol": "usuario",
+      "contenido": "Por último, una duda de precios. Vi el monitor a 250 dólares en una web americana y en su tienda está en euros, así que no sé cuál me conviene más. ¿Me podrían convertir 250 dólares a euros para comparar? Y si compro tres auriculares de 45 euros cada uno, ¿cuánto pagaría en total? Perdón por tantas preguntas, pero prefiero tener todo claro antes de decidirme y volver a comprar en TechNova.",
+      "fecha": "2026-10-20T18:51:01.928111"
+    },
+    {
+      "rol": "herramienta",
+      "contenido": "250 USD = 230.00 EUR",
+      "fecha": "2026-10-20T18:51:01.928812"
+    },
+    {
+      "rol": "asistente",
+      "contenido": "250 USD = 230.00 EUR.",
+      "fecha": "2026-10-20T18:51:01.928959"
+    },
+    {
+      "rol": "usuario",
+      "contenido": "Por último, una duda de precios. Vi el monitor a 250 dólares en una web americana y en su tienda está en euros, así que no sé cuál me conviene más. ¿Me podrían convertir 250 dólares a euros para comparar? Y si compro tres auriculares de 45 euros cada uno, ¿cuánto pagaría en total? Perdón por tantas preguntas, pero prefiero tener todo claro antes de decidirme y volver a comprar en TechNova.",
+      "fecha": "2026-10-20T18:51:03.581439"
+    },
+    {
+      "rol": "herramienta",
+      "contenido": "250 USD = 230.00 EUR",
+      "fecha": "2026-10-20T18:51:03.582112"
+    },
+    {
+      "rol": "asistente",
+      "contenido": "250 USD = 230.00 EUR.",
+      "fecha": "2026-10-20T18:51:03.582297"
+    }
+  ]
+}

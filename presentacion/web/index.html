@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXO · asistente de TechNova</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+  <main class="app">
+    <aside class="lateral">
+      <div id="avatar" class="avatar" data-estado="reposo" data-modelo="reglas" role="img" aria-label="NEXO, el robot azul del modelo reglas">
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+          <g class="fig robot">
+            <g class="ondas">
+              <path class="onda o1" d="M 24 98 q -12 14 0 28"/>
+              <path class="onda o2" d="M 14 90 q -20 22 0 44"/>
+              <path class="onda o1" d="M 196 98 q 12 14 0 28"/>
+              <path class="onda o2" d="M 206 90 q 20 22 0 44"/>
+            </g>
+            <rect class="cuerpo" x="60" y="168" width="100" height="37" rx="12"/>
+            <rect class="cuerpo" x="98" y="156" width="24" height="16"/>
+            <rect class="cuerpo" x="28" y="92" width="14" height="36" rx="3"/>
+            <rect class="cuerpo" x="178" y="92" width="14" height="36" rx="3"/>
+            <rect class="cabeza" x="40" y="62" width="140" height="100" rx="22"/>
+            <line class="mastil" x1="110" y1="62" x2="110" y2="38"/>
+            <circle class="antena" cx="110" cy="32" r="8"/>
+            <g class="ojo"><circle class="globo" cx="80" cy="104" r="16"/><circle class="pupila" cx="80" cy="104" r="7"/></g>
+            <g class="ojo"><circle class="globo" cx="140" cy="104" r="16"/><circle class="pupila" cx="140" cy="104" r="7"/></g>
+            <g class="cejas"><line x1="62" y1="78" x2="96" y2="71"/><line x1="124" y1="72" x2="158" y2="79"/></g>
+            <path class="boca sonrisa" d="M 94 128 Q 110 146 126 128"/>
+            <circle class="boca asombro" cx="110" cy="136" r="5"/>
+            <ellipse class="boca habla" cx="110" cy="136" rx="16" ry="8"/>
+            <g class="burbujas">
+              <circle class="b1" cx="176" cy="48" r="4"/>
+              <circle class="b2" cx="190" cy="34" r="6"/>
+              <circle class="b3" cx="206" cy="16" r="9"/>
+            </g>
+          </g>
+
+          <!-- Modelo eco: una piedra hueca que devuelve lo que se le dice -->
+          <g class="fig piedra">
+            <path class="roca" d="M 36 170 C 24 128 38 82 76 60 C 102 44 148 48 170 74 C 196 102 198 142 184 172 C 172 198 58 202 36 170 Z"/>
+            <path class="roca-luz" d="M 62 84 C 74 66 98 58 118 58 C 100 66 82 78 74 96 Z"/>
+            <path class="grieta" d="M 150 62 L 144 84 L 156 98 L 148 116"/>
+            <path class="grieta" d="M 52 128 L 66 136 L 58 152"/>
+            <path class="grieta" d="M 118 190 L 124 176 L 114 168"/>
+            <ellipse class="cavidad" cx="110" cy="136" rx="34" ry="30"/>
+            <ellipse class="cavidad-fondo" cx="110" cy="140" rx="22" ry="19"/>
+            <ellipse class="cavidad-brillo" cx="110" cy="144" rx="10" ry="8"/>
+            <path class="labio" d="M 78 128 Q 110 98 142 128"/>
+            <g class="ecos">
+              <ellipse class="eco e1" cx="110" cy="132" rx="30" ry="26"/>
+              <ellipse class="eco e2" cx="110" cy="132" rx="30" ry="26"/>
+              <ellipse class="eco e3" cx="110" cy="132" rx="30" ry="26"/>
+            </g>
+            <g class="ojo"><ellipse class="globo-p" cx="82" cy="98" rx="11" ry="9"/><circle class="pupila-p" cx="82" cy="98" r="4"/></g>
+            <g class="ojo"><ellipse class="globo-p" cx="138" cy="98" rx="11" ry="9"/><circle class="pupila-p" cx="138" cy="98" r="4"/></g>
+            <g class="polvo"><circle class="d1" cx="62" cy="52" r="3"/><circle class="d2" cx="112" cy="38" r="4"/><circle class="d3" cx="162" cy="50" r="3"/></g>
+          </g>
+
+          <!-- Modelo llm: un mago (blanco con temperatura 0, gris con temperatura 1) -->
+          <g class="fig mago">
+            <line class="baston" x1="172" y1="52" x2="172" y2="212"/>
+            <circle class="halo" cx="172" cy="38" r="20"/>
+            <circle class="orbe" cx="172" cy="38" r="10"/>
+            <g class="chispas">
+              <circle cx="192" cy="38" r="2.6"/><circle cx="152" cy="38" r="2.6"/><circle cx="172" cy="18" r="2.6"/><circle cx="172" cy="58" r="2.6"/>
+            </g>
+            <path class="tunica" d="M 52 212 L 66 140 Q 110 118 154 140 L 168 212 Z"/>
+            <path class="manga-borde" d="M 146 142 L 170 132"/>
+            <path class="manga" d="M 146 142 L 170 132"/>
+            <circle class="mano" cx="172" cy="130" r="6.5"/>
+            <path class="barba" d="M 80 112 Q 74 172 110 206 Q 146 172 140 112 Q 110 136 80 112 Z"/>
+            <circle class="cara" cx="110" cy="100" r="24"/>
+            <path class="nariz" d="M 110 98 q -5 10 1 12"/>
+            <path class="bigote" d="M 86 114 Q 98 106 110 114 Q 122 106 134 114 Q 122 126 110 118 Q 98 126 86 114 Z"/>
+            <ellipse class="boca habla-m" cx="110" cy="125" rx="9" ry="6"/>
+            <g class="ojo"><circle class="globo-m" cx="99" cy="96" r="4"/><circle class="pupila-m" cx="99" cy="96" r="2"/></g>
+            <g class="ojo"><circle class="globo-m" cx="121" cy="96" r="4"/><circle class="pupila-m" cx="121" cy="96" r="2"/></g>
+            <g class="cejas-m"><path d="M 90 88 Q 99 82 107 88"/><path d="M 113 88 Q 121 82 130 88"/></g>
+            <path class="sombrero" d="M 58 86 Q 90 76 98 48 Q 104 20 144 6 Q 126 30 130 54 Q 136 76 162 86 Q 110 102 58 86 Z"/>
+            <path class="cinta" d="M 72 85 Q 110 96 150 85 L 152 80 Q 110 92 70 80 Z"/>
+          </g>
+        </svg>
+      </div>
+      <p id="etiqueta" class="etiqueta" aria-hidden="true">Listo</p>
+
+      <label for="modelo">Modelo</label>
+      <select id="modelo">
+        <option value="reglas">reglas</option>
+        <option value="eco">eco</option>
+        <option value="llm">llm</option>
+      </select>
+      <button id="nueva" type="button">Nueva conversación</button>
+      <button id="voz" type="button" hidden aria-pressed="true">🔊 Voz del mago: sí</button>
+      <p id="uso" class="uso" aria-live="polite"></p>
+
+      <section id="admin" class="admin" hidden aria-label="Modo admin">
+        <h2>🔧 Modo admin <small>(modelo llm)</small></h2>
+        <label for="temperatura">Temperatura <output id="temperatura-valor">0.70</output></label>
+        <input id="temperatura" type="range" min="0" max="1" step="0.05" value="0.7">
+        <p class="escala"><span>0 · mago blanco</span><span>1 · mago gris</span></p>
+        <label for="maxtokens">Máx. tokens de salida</label>
+        <input id="maxtokens" type="number" min="16" max="8192" step="16" value="1024" inputmode="numeric">
+        <label for="esfuerzo">Reasoning effort</label>
+        <select id="esfuerzo">
+          <option value="">(no enviar)</option>
+          <option value="low">low</option>
+          <option value="medium">medium</option>
+          <option value="high">high</option>
+        </select>
+        <p id="admin-estado" class="uso" aria-live="polite"></p>
+        <button id="admin-cerrar" type="button">Cerrar modo admin</button>
+      </section>
+    </aside>
+
+    <section class="chat">
+      <div id="registro" class="registro" role="log" aria-live="polite" aria-label="Conversación"></div>
+      <form id="formulario" autocomplete="off">
+        <input id="entrada" type="text" placeholder="Escribe tu mensaje…" aria-label="Mensaje" maxlength="2000" autofocus>
+        <button id="enviar" type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+  <noscript><p class="aviso-js">Esta página necesita JavaScript para funcionar.</p></noscript>
+  <script src="/static/nexo.js"></script>
+</body>
+</html>
