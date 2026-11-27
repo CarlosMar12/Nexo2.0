@@ -396,6 +396,7 @@ classDiagram
 
 - Nivel alcanzado: 3, con los retos 4 (varias herramientas), 5 (pytest) y 6 (resumen automático).
 - Tema 2: conexión con un LLM real (Groq, `openai/gpt-oss-120b`) con streaming, reintentos, registro de tokens y coste, y comparación entre `ModeloReglas` y `ModeloLLM` (`docs/CONCLUSIONES.md`). Después se añadió, también con la IA, una versión web, la herramienta `reloj` y que el modelo llm use herramientas y skills (Pasos 12 a 14).
+- Pendiente: el ejercicio 6 del cuaderno del Tema 2 (BPE, softmax, top-k/p). No he encontrado el cuaderno, así que de momento no lo subo; cuando lo tenga lo haré y actualizaré este repositorio.
 - Uso de la IA (asistente: Claude Code y ChatGPT(pruebas)):
   - El código del proyecto se generó con la IA a partir del enunciado.
   - El diagrama de clases: la IA hizo una primera versión detallada y después, a petición nuestra, una versión simplificada.El cual modificamos despues de hacer el nivel 3 con la IA
