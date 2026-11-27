@@ -15,9 +15,12 @@ def test_no_confunde_otros_textos(texto):
 
 def test_el_prompt_pide_estilo_tolkien_y_es_honesto_con_los_limites():
     assert "Tolkien" in PROMPT_PRESENTACION and "mago" in PROMPT_PRESENTACION
-    # dice la verdad sobre lo que el modo llm no hace
-    for limite in ("calculadora", "conversor de moneda", "internet", "equivocarte"):
+    # cuenta las herramientas y skills que sí usa, y es honesto con lo que no hace
+    for capacidad in ("calculadora", "conversor", "reloj", "skills"):
+        assert capacidad in PROMPT_PRESENTACION
+    for limite in ("internet", "equivocarte", "de ejemplo"):
         assert limite in PROMPT_PRESENTACION
+    assert "no usas la calculadora" not in PROMPT_PRESENTACION  # ya no es cierto desde el Paso 14
     assert "sin copiar frases" in PROMPT_PRESENTACION  # no se piden pasajes de los libros
     assert len(PROMPT_PRESENTACION) < MAX_MENSAJE_WEB  # cabe en un mensaje normal
 

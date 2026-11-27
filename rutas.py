@@ -6,4 +6,5 @@ import os
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
+SKILLS = RAIZ / "skills"  # las skills forman parte del proyecto (se editan a mano), no son datos generados
 DATOS = Path(os.environ.get("NEXO_DATOS") or RAIZ / "datos").resolve()

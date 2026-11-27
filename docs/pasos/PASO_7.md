@@ -15,8 +15,8 @@
 - **El arranque no cambia:** sin clave, o sin escribir `/modelo llm`, NEXO funciona igual que antes (reglas, sin red).
 - **Streaming en la presentación:** el chat pasa al modelo un `al_fragmento` que escribe «NEXO > » y cada trozo; el dominio sigue sin `print`.
   Si el streaming se corta a mitad, la línea se cierra y el error sale en línea nueva.
-- **El LLM no usa tus herramientas** (calculadora, conversor, FAQ): no hay function calling. El chat lo avisa al cambiar de modelo.
-  Por eso la comparación enfrenta «reglas + herramientas» contra «LLM solo texto».
+- **En este paso el LLM aún no usaba tus herramientas** (no había function calling); desde el [Paso 14](PASO_14.md) sí las usa, y la comparación enfrenta
+  «reglas + herramientas» contra «LLM + las mismas herramientas».
 - **Comparación justa:** cada pregunta empieza en conversación nueva; un error de un modelo (p. ej. un 429) se anota como `ERROR: ...`
   y no corta las demás. El LLM se mide sin streaming para tener el tiempo total.
 - `/stats` suma una línea `🧠 LLM: peticiones · tokens · coste`.
@@ -38,12 +38,12 @@ python comparar_modelos.py               # REAL: 10 preguntas a cada modelo
 ## Resultado esperado
 Chat con LLM (la respuesta aparece poco a poco):
 ```
-✔ Modelo cambiado a ModeloLLM (respuesta en streaming; no usa las herramientas)
+✔ Modelo cambiado a ModeloLLM (respuesta en streaming; usa herramientas y skills)
 NEXO > Un token es un fragmento de texto (palabra o parte de ella) que el modelo procesa…
    🧮 28 tokens de entrada + 34 de salida
 🧠 LLM: 1 peticiones · 28 tokens de entrada · 34 de salida · coste 0.000272 EUR
 ```
 `comparar_modelos.py` imprime una tabla pregunta | respuesta reglas | respuesta LLM, la media de ms por modelo y
 `datos/comparacion.csv`. Lo que deberías ver: las reglas aciertan las 7 primeras (rápidas, 0 tokens) y fallan en la 8 y la 9
-(«No estoy seguro…»); el LLM responde todas pero más lento, gasta tokens y no usa la calculadora (puede equivocarse en cuentas).
+(«No estoy seguro…»); el LLM responde todas pero más lento y gastando tokens; en las cuentas (preguntas 2 y 10) decide él si usa la calculadora (en este paso aún no la usaba y podía equivocarse).
 Estos resultados son lo que necesitas para las 5 conclusiones del ejercicio 5.

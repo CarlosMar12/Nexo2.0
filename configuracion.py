@@ -16,12 +16,14 @@ class Configuracion:
     # gpt-oss piensa antes de responder y ese pensamiento cuenta como salida: 150 tokens no bastan.
     MAX_TOKENS_POR_DEFECTO = 1024
     CAMPO_LIMITE_POR_DEFECTO = "max_completion_tokens"  # el nombre que documenta Groq (max_tokens está obsoleto)
+    SI = ("si", "sí", "true", "1", "on", "yes")
+    NO = ("no", "false", "0", "off")
     MARCADOR = "pon_aqui_tu_clave"  # valor de .env.example: no es una clave real
 
     # Guarda clave, URL, modelo y los ajustes opcionales (todos con valor por defecto).
     def __init__(self, api_key, url, modelo, max_tokens=MAX_TOKENS_POR_DEFECTO, reasoning_effort=None,
                  campo_limite=CAMPO_LIMITE_POR_DEFECTO, precio_entrada_1k=None, precio_salida_1k=None,
-                 moneda=None):
+                 moneda=None, herramientas=True):
         self.api_key = api_key
         self.url = url
         self.modelo = modelo
@@ -31,6 +33,7 @@ class Configuracion:
         self.precio_entrada_1k = precio_entrada_1k
         self.precio_salida_1k = precio_salida_1k
         self.moneda = moneda
+        self.herramientas = herramientas  # False: el modelo llm no recibe herramientas ni skills (chat simple)
 
     # Clave enmascarada para poder mostrarla sin filtrarla (gsk_...abcd).
     def clave_enmascarada(self) -> str:
@@ -39,7 +42,7 @@ class Configuracion:
     # Argumentos opcionales de ModeloLLM que vienen de la configuración (se usan con **).
     def opciones_modelo(self) -> dict:
         return {"max_tokens": self.max_tokens, "reasoning_effort": self.reasoning_effort,
-                "campo_limite": self.campo_limite}
+                "campo_limite": self.campo_limite, "usar_herramientas": self.herramientas}
 
     # Tarifa con los precios del .env; lo que no se indique usa el valor por defecto de Tarifa.
     def tarifa(self) -> Tarifa:
@@ -68,6 +71,16 @@ class Configuracion:
         if numero < minimo:
             raise ErrorConfiguracion(f"{nombre} debe ser como mínimo {minimo} (recibido: {valor})")
         return numero
+
+    # LLM_HERRAMIENTAS: si/no (vacío = sí). Cualquier otra cosa es un error para que no pase desapercibida.
+    @classmethod
+    def _herramientas(cls):
+        valor = cls._texto("LLM_HERRAMIENTAS")
+        if valor is None or valor.lower() in cls.SI:
+            return True
+        if valor.lower() in cls.NO:
+            return False
+        raise ErrorConfiguracion(f"LLM_HERRAMIENTAS debe ser si o no (recibido: {valor!r})")
 
     # Carga el .env (si existe) y devuelve la configuración.
     # Lanza FaltaClave si no hay clave y ErrorConfiguracion si algún valor es inválido.
@@ -102,7 +115,27 @@ class Configuracion:
             precio_entrada_1k=cls._numero("LLM_PRECIO_ENTRADA_1K", float, 0),
             precio_salida_1k=cls._numero("LLM_PRECIO_SALIDA_1K", float, 0),
             moneda=(cls._texto("LLM_MONEDA") or "").upper() or None,
+            herramientas=cls._herramientas(),
         )
+
+
+# Máximo de tokens (estimados) que guarda una conversación: variable NEXO_LIMITE_CONVERSACION del .env.
+# Con function calling las instrucciones de una skill (~150 tokens) también ocupan sitio, por eso el valor por defecto es holgado.
+LIMITE_CONVERSACION_POR_DEFECTO = 2000
+
+
+def limite_conversacion():
+    load_dotenv()
+    valor = (os.getenv("NEXO_LIMITE_CONVERSACION") or "").strip()
+    if not valor:
+        return LIMITE_CONVERSACION_POR_DEFECTO
+    try:
+        limite = int(valor)
+    except ValueError:
+        raise ErrorConfiguracion(f"NEXO_LIMITE_CONVERSACION debe ser un número entero (recibido: {valor!r})") from None
+    if limite < 100:
+        raise ErrorConfiguracion(f"NEXO_LIMITE_CONVERSACION debe ser como mínimo 100 (recibido: {valor})")
+    return limite
 
 
 # Comprobación manual del Paso 1: python configuracion.py
@@ -111,5 +144,6 @@ if __name__ == "__main__":
         c = Configuracion.cargar()
         print(f"OK -> clave {c.clave_enmascarada()} | modelo {c.modelo} | url {c.url}")
         print(f"      max_tokens {c.max_tokens} | reasoning_effort {c.reasoning_effort or '(no se envía)'}")
+        print(f"      herramientas y skills: {'sí' if c.herramientas else 'no'}")
     except ErrorConfiguracion as e:
         print(f"ERROR de configuración: {e}")

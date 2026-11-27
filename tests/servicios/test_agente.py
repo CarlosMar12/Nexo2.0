@@ -60,3 +60,17 @@ def test_conversacion_larga_se_resume_sin_romperse():
     for _ in range(8):
         assert agente.procesar("cuánto es 3 * 4") == "El resultado es 3 * 4 = 12. ¿Necesitas algo más?"
     assert agente.conversacion.veces_resumida > 0
+
+
+def test_limite_de_tokens_configurable_y_se_conserva_al_empezar_otra_conversacion():
+    from dominio.modelos import ModeloEco
+    agente = Agente(ModeloEco(), [], limite_tokens=1234)
+    assert agente.conversacion._limite_tokens == 1234
+    agente.nueva_conversacion()
+    assert agente.conversacion._limite_tokens == 1234
+
+
+def test_sin_indicar_limite_se_usa_el_de_conversacion():
+    from dominio.mensaje import Conversacion
+    from dominio.modelos import ModeloEco
+    assert Agente(ModeloEco(), []).conversacion._limite_tokens == Conversacion().__dict__["_limite_tokens"]

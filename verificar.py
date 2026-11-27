@@ -1,7 +1,8 @@
 """Comprueba que tu instalación de NEXO está lista.
 
   python verificar.py          -> revisa Python, paquetes, Tkinter, .env y .gitignore
-  python verificar.py --llm    -> además hace UNA petición real mínima al LLM (gasta unos pocos tokens)
+  python verificar.py --llm    -> además hace DOS peticiones reales mínimas al LLM (gasta unos pocos tokens):
+                                  una de texto y otra para comprobar que el modelo sabe usar herramientas
 """
 import importlib.util
 import sys
@@ -62,6 +63,18 @@ def comprobar_clave():
                 f"máx. {c.max_tokens} tokens{esfuerzo}")
 
 
+# Las skills de la carpeta skills/ deben poder leerse (un archivo mal escrito se omite, pero conviene saberlo).
+def comprobar_skills(carpeta=None):
+    from persistencia.repositorio_skills import RepositorioSkills
+    repositorio = RepositorioSkills(Path(carpeta) if carpeta else RAIZ / "skills")
+    catalogo = repositorio.cargar()
+    if repositorio.avisos:
+        return AVISO, "Skills omitidas: " + "; ".join(repositorio.avisos)
+    if not len(catalogo):
+        return AVISO, "No hay skills en la carpeta skills/ (el modelo llm funciona igual, sin ellas)"
+    return OK, f"{len(catalogo)} skills cargadas: {', '.join(catalogo.nombres())}"
+
+
 # Qué hacer según el código HTTP que devolvió el proveedor (el mensaje del error no incluye la clave).
 def pista_para(error):
     codigo = getattr(error, "status_code", None)
@@ -103,6 +116,35 @@ def comprobar_llm():
     return OK, f"El LLM respondió «{texto}» ({uso.tokens_entrada} tokens de entrada + {uso.tokens_salida} de salida)"
 
 
+# Petición real con una herramienta: ¿el modelo la pide en vez de calcular de cabeza? Nunca es un ERROR por sí solo
+# (que no use herramientas no rompe NEXO), salvo que la API falle.
+def comprobar_herramientas_llm():
+    try:
+        from configuracion import Configuracion
+        from dominio.excepciones import ErrorAgente
+        from dominio.herramientas import Calculadora
+        from dominio.mensaje import Conversacion, Mensaje
+        from dominio.modelos import ModeloLLM
+        from servicios.instrucciones import construir_instrucciones
+        c = Configuracion.cargar()
+        if not c.herramientas:
+            return AVISO, "LLM_HERRAMIENTAS=no: el modelo llm no recibe herramientas ni skills (no se prueba)"
+        conversacion = Conversacion()
+        conversacion.agregar(Mensaje("usuario", "¿Cuánto es 123 * 45?"))
+        modelo = ModeloLLM(c.api_key, c.url, c.modelo, **c.opciones_modelo(), temperature=0,
+                           instrucciones=construir_instrucciones())
+        respuesta = modelo.responder(conversacion, [Calculadora()])
+    except ImportError as e:
+        return ERROR, f"Faltan dependencias para probar el LLM ({e})"
+    except ErrorAgente as e:
+        pista = pista_para(e)
+        return ERROR, f"La prueba de herramientas falló: {type(e).__name__}: {e}" + (f"\n     → {pista}" if pista else "")
+    if respuesta.es_llamada_herramienta():
+        return OK, f"El LLM sabe usar herramientas: pidió {respuesta.herramienta}({respuesta.argumentos})"
+    return AVISO, ("El LLM respondió sin usar la calculadora. Puede pasar de vez en cuando; si se repite, "
+                   "prueba otro LLM_MODELO o pon LLM_HERRAMIENTAS=no en .env")
+
+
 # Ejecuta todas las comprobaciones, las imprime y devuelve el código de salida (1 si hay algún error).
 def main(argumentos):
     pruebas = [
@@ -114,9 +156,11 @@ def main(argumentos):
         comprobar_tkinter(),
         comprobar_gitignore(),
         comprobar_clave(),
+        comprobar_skills(),
     ]
     if "--llm" in argumentos:
         pruebas.append(comprobar_llm())
+        pruebas.append(comprobar_herramientas_llm())
     print("NEXO · verificación de la instalación\n")
     for estado, texto in pruebas:
         print(f" {ICONO[estado]} {texto}")

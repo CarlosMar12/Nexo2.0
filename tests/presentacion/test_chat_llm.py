@@ -103,3 +103,24 @@ def test_presentate_sin_llm_avisa_sin_llamar_a_nadie():
     from servicios.comandos_llm import AVISO_SOLO_LLM
     texto, cliente = chat(["/presentate", "/salir"], RespuestaStream(lineas=sse("no debe usarse")))
     assert AVISO_SOLO_LLM in texto and cliente.llamadas == []
+
+
+# ---------- /skills ----------
+
+def _consola_con_skills(skills):
+    salida = []
+    from presentacion.chat_consola import ChatConsola
+    from tests.ayudantes import crear_agente
+    consola = ChatConsola(crear_agente(), entrada=iter(["/skills"]).__next__, salida=salida.append, skills=skills)
+    consola._ejecutar_comando("/skills")
+    return "\n".join(salida)
+
+
+def test_comando_skills_lista_las_skills():
+    from dominio.skills import CatalogoSkills, Skill
+    texto = _consola_con_skills(CatalogoSkills([Skill("explicar_facil", "Explica fácil", "x")]))
+    assert "explicar_facil" in texto and "Explica fácil" in texto
+
+
+def test_comando_skills_sin_skills_explica_que_hacer():
+    assert "skills/" in _consola_con_skills(None)

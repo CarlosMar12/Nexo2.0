@@ -75,3 +75,21 @@ def test_sin_segunda_operacion_no_encadena():
     conversacion = _conversacion(("usuario", "cuánto son 100 USD en euros"),
                                  ("herramienta", "100 USD = 92.00 EUR"))
     assert ModeloReglas().responder(conversacion, []).texto == "100 USD = 92.00 EUR."
+
+
+@pytest.mark.parametrize("texto", ["¿Qué hora es?", "dime la hora por favor", "¿A qué día estamos?", "¿Qué día es hoy?", "fecha de hoy"])
+def test_reglas_piden_el_reloj(texto):
+    respuesta = ModeloReglas().responder(_conversacion(("usuario", texto)), [])
+    assert respuesta.herramienta == "reloj"
+    assert respuesta.argumentos == {}
+
+
+def test_la_pregunta_del_horario_sigue_yendo_a_las_faq():
+    respuesta = ModeloReglas().responder(_conversacion(("usuario", "¿Cuál es el horario de atención?")), [])
+    assert respuesta.herramienta == "buscador_faq"
+
+
+def test_la_hora_se_devuelve_sin_prefijo_de_faq():
+    texto = "Son las 20:05 del viernes 27 de noviembre de 2026."
+    respuesta = ModeloReglas().responder(_conversacion(("usuario", "qué hora es"), ("herramienta", texto)), [])
+    assert respuesta.texto == texto

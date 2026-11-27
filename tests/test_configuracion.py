@@ -66,7 +66,7 @@ def test_ajustes_opcionales_del_env(monkeypatch):
     c = Configuracion.cargar()
     assert c.max_tokens == 2048 and c.reasoning_effort == "medium"
     assert c.opciones_modelo() == {"max_tokens": 2048, "reasoning_effort": "medium",
-                                   "campo_limite": "max_completion_tokens"}
+                                   "campo_limite": "max_completion_tokens", "usar_herramientas": True}
     t = c.tarifa()
     assert (t.precio_entrada_1k, t.precio_salida_1k, t.moneda) == (0.00015, 0.0006, "USD")
 
@@ -96,3 +96,40 @@ def test_valores_invalidos_se_rechazan_con_el_nombre_de_la_variable(monkeypatch,
     with pytest.raises(ErrorConfiguracion) as info:
         Configuracion.cargar()
     assert variable in str(info.value)
+
+
+def test_llm_herramientas_por_defecto_si(monkeypatch):
+    monkeypatch.setenv("LLM_API_KEY", "gsk_1234567890abcd")
+    monkeypatch.delenv("LLM_HERRAMIENTAS", raising=False)
+    assert Configuracion.cargar().herramientas is True
+
+
+@pytest.mark.parametrize("valor,esperado", [("si", True), ("Sí", True), ("true", True), ("1", True), ("", True),
+                                            ("no", False), ("NO", False), ("false", False), ("0", False)])
+def test_llm_herramientas_acepta_si_o_no(monkeypatch, valor, esperado):
+    monkeypatch.setenv("LLM_API_KEY", "gsk_1234567890abcd")
+    monkeypatch.setenv("LLM_HERRAMIENTAS", valor)
+    assert Configuracion.cargar().herramientas is esperado
+
+
+def test_llm_herramientas_invalido_da_error_claro(monkeypatch):
+    monkeypatch.setenv("LLM_API_KEY", "gsk_1234567890abcd")
+    monkeypatch.setenv("LLM_HERRAMIENTAS", "quizas")
+    with pytest.raises(ErrorConfiguracion, match="LLM_HERRAMIENTAS"):
+        Configuracion.cargar()
+
+
+def test_limite_de_conversacion_por_defecto_y_configurable(monkeypatch):
+    monkeypatch.delenv("NEXO_LIMITE_CONVERSACION", raising=False)
+    assert configuracion.limite_conversacion() == 2000
+    monkeypatch.setenv("NEXO_LIMITE_CONVERSACION", " 800 ")
+    assert configuracion.limite_conversacion() == 800
+    monkeypatch.setenv("NEXO_LIMITE_CONVERSACION", "")
+    assert configuracion.limite_conversacion() == 2000
+
+
+@pytest.mark.parametrize("valor", ["mucho", "12.5", "99", "-5"])
+def test_limite_de_conversacion_invalido(monkeypatch, valor):
+    monkeypatch.setenv("NEXO_LIMITE_CONVERSACION", valor)
+    with pytest.raises(ErrorConfiguracion, match="NEXO_LIMITE_CONVERSACION"):
+        configuracion.limite_conversacion()

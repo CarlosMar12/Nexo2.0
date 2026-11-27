@@ -83,3 +83,63 @@ def test_comprobar_llm_usa_los_ajustes_y_da_pista(monkeypatch):
     estado, texto = verificar.comprobar_llm()
     assert estado == ERROR and "console.groq.com/keys" in texto
     assert vistos == {"max": 300, "esfuerzo": "low"}
+
+
+def test_comprobar_skills_del_proyecto_y_casos_raros(tmp_path):
+    estado, texto = verificar.comprobar_skills()
+    assert estado == OK and "explicar_facil" in texto
+    assert verificar.comprobar_skills(tmp_path)[0] == AVISO            # carpeta sin skills
+    (tmp_path / "rota.md").write_text("sin cabecera", encoding="utf-8")
+    estado, texto = verificar.comprobar_skills(tmp_path)
+    assert estado == AVISO and "rota.md" in texto
+
+
+def _preparar_llm(monkeypatch, **env):
+    import configuracion
+    monkeypatch.setattr(configuracion, "load_dotenv", lambda *a, **k: None)
+    monkeypatch.setenv("LLM_API_KEY", "gsk_1234567890abcd")
+    for clave, valor in env.items():
+        monkeypatch.setenv(clave, valor)
+
+
+def test_prueba_de_herramientas_ok_si_el_modelo_pide_la_calculadora(monkeypatch):
+    from dominio import modelos
+    _preparar_llm(monkeypatch)
+    enviado = {}
+
+    def responder_falso(self, conversacion, herramientas):
+        enviado["herramientas"] = [h.nombre for h in herramientas]
+        enviado["sistema"] = self.instrucciones
+        return modelos.Respuesta(herramienta="calculadora", argumentos={"a": 123, "b": 45, "operacion": "*"})
+
+    monkeypatch.setattr(modelos.ModeloLLM, "responder", responder_falso)
+    estado, texto = verificar.comprobar_herramientas_llm()
+    assert estado == OK and "calculadora" in texto
+    assert enviado["herramientas"] == ["calculadora"] and "NEXO" in enviado["sistema"]
+
+
+def test_prueba_de_herramientas_avisa_si_responde_sin_usarlas(monkeypatch):
+    from dominio import modelos
+    _preparar_llm(monkeypatch)
+    monkeypatch.setattr(modelos.ModeloLLM, "responder", lambda self, c, h: modelos.Respuesta(texto="5535"))
+    estado, texto = verificar.comprobar_herramientas_llm()
+    assert estado == AVISO and "LLM_HERRAMIENTAS=no" in texto
+
+
+def test_prueba_de_herramientas_da_pista_si_falla_la_api(monkeypatch):
+    from dominio import modelos
+    from dominio.excepciones import ErrorProveedor
+    _preparar_llm(monkeypatch)
+
+    def falla(self, c, h):
+        raise ErrorProveedor("La API respondió con el código 401: clave", 401)
+
+    monkeypatch.setattr(modelos.ModeloLLM, "responder", falla)
+    estado, texto = verificar.comprobar_herramientas_llm()
+    assert estado == ERROR and "console.groq.com/keys" in texto
+
+
+def test_prueba_de_herramientas_se_salta_si_estan_desactivadas(monkeypatch):
+    _preparar_llm(monkeypatch, LLM_HERRAMIENTAS="no")
+    estado, texto = verificar.comprobar_herramientas_llm()
+    assert estado == AVISO and "no se prueba" in texto

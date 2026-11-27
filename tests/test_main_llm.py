@@ -46,3 +46,52 @@ def test_un_valor_invalido_en_env_no_se_silencia(monkeypatch):
     monkeypatch.setenv("LLM_MAX_TOKENS", "muchos")
     with pytest.raises(ErrorConfiguracion):
         main.crear_fabrica_llm(None)
+
+
+# ---------- herramientas y skills del modelo llm ----------
+
+def _catalogo_de_prueba():
+    from dominio.skills import CatalogoSkills, Skill
+    return CatalogoSkills([Skill("explicar_facil", "Explica fácil", "Usa una analogía.")])
+
+
+def test_sin_skills_no_hay_herramienta_usar_skill():
+    nombres = [h.nombre for h in main.crear_herramientas(_catalogo_vacio())]
+    assert nombres == ["calculadora", "conversor_moneda", "buscador_faq", "reloj"]
+
+
+def _catalogo_vacio():
+    from dominio.skills import CatalogoSkills
+    return CatalogoSkills()
+
+
+def test_con_skills_se_anade_usar_skill():
+    nombres = [h.nombre for h in main.crear_herramientas(_catalogo_de_prueba())]
+    assert nombres[-1] == "usar_skill" and "reloj" in nombres
+
+
+def test_la_fabrica_da_al_modelo_el_mensaje_de_sistema_con_las_skills(monkeypatch):
+    sin_dotenv(monkeypatch)
+    monkeypatch.setenv("LLM_API_KEY", "gsk_1234567890abcd")
+    modelo = main.crear_fabrica_llm(None, _catalogo_de_prueba())(None, None)
+    assert modelo.usar_herramientas is True
+    assert "NEXO" in modelo.instrucciones and "- explicar_facil: Explica fácil" in modelo.instrucciones
+
+
+def test_llm_herramientas_no_apaga_herramientas_y_mensaje_de_sistema(monkeypatch):
+    sin_dotenv(monkeypatch)
+    monkeypatch.setenv("LLM_API_KEY", "gsk_1234567890abcd")
+    monkeypatch.setenv("LLM_HERRAMIENTAS", "no")
+    modelo = main.crear_fabrica_llm(None, _catalogo_de_prueba())(None, None)
+    assert modelo.usar_herramientas is False and modelo.instrucciones is None
+
+
+def test_las_skills_del_proyecto_se_cargan_sin_avisos():
+    catalogo, avisos = main.cargar_skills()
+    assert avisos == [] and len(catalogo) >= 5
+
+
+def test_cargar_skills_avisa_de_los_archivos_rotos(tmp_path):
+    (tmp_path / "rota.md").write_text("sin cabecera", encoding="utf-8")
+    catalogo, avisos = main.cargar_skills(tmp_path)
+    assert len(catalogo) == 0 and "rota.md" in avisos[0]

@@ -4,11 +4,12 @@ import sys
 
 from configuracion import Configuracion
 from dominio.excepciones import ErrorAgente
-from dominio.herramientas import BuscadorFAQ, Calculadora, ConversorMoneda
+from dominio.herramientas import BuscadorFAQ, Calculadora, ConversorMoneda, Reloj
 from dominio.modelos import ModeloLLM, ModeloReglas
 from rutas import DATOS
 from persistencia.registro_uso_llm import RegistroUsoLLM, texto_seguro_csv
 from servicios.agente import Agente
+from servicios.instrucciones import construir_instrucciones
 from servicios.comparador import Comparador
 
 SALIDA = DATOS / "comparacion.csv"
@@ -26,11 +27,14 @@ if __name__ == "__main__":
     except ErrorAgente as e:
         sys.exit(f"ERROR ({type(e).__name__}): {e}")
 
-    herramientas = [Calculadora(), ConversorMoneda(), BuscadorFAQ()]
+    # Los dos agentes tienen las MISMAS herramientas: el LLM decide por sí mismo cuándo usarlas (function calling).
+    # Con LLM_HERRAMIENTAS=no en .env el LLM responde solo con texto.
+    herramientas = [Calculadora(), ConversorMoneda(), BuscadorFAQ(), Reloj()]
     registro_llm = RegistroUsoLLM(DATOS / "uso_llm.csv", cfg.tarifa())
-    llm = ModeloLLM(cfg.api_key, cfg.url, cfg.modelo, **cfg.opciones_modelo(), registro_uso=registro_llm)  # sin streaming: se mide el total
+    llm = ModeloLLM(cfg.api_key, cfg.url, cfg.modelo, **cfg.opciones_modelo(), registro_uso=registro_llm,  # sin streaming: se mide el total
+                    instrucciones=construir_instrucciones() if cfg.herramientas else None)
     comparador = Comparador({"reglas": Agente(ModeloReglas(), herramientas),
-                             "llm": Agente(llm, herramientas)})
+                             "llm": Agente(llm, herramientas, max_iteraciones=6)})
     preguntas, res = comparador.ejecutar()
 
     print(f"{'#':>2} {'Pregunta':<40} | {'Reglas':<58} | LLM")

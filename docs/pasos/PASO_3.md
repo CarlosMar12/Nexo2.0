@@ -17,7 +17,7 @@
 
 Decisiones: hereda de tu `Modelo` (el agente no cambia), recibe la clave por constructor (no lee el entorno),
 acepta un `cliente` inyectable para pruebas y solo importa `httpx` la primera vez que hace una petición real.
-Todavía **no** usa tus herramientas (no hay function calling), ni streaming, ni reintentos: eso viene después.
+Todavía **no** usa tus herramientas (no hay function calling), ni streaming, ni reintentos: eso viene después (las herramientas, en el [Paso 14](PASO_14.md)).
 
 ## Cómo probarlo
 ```bash

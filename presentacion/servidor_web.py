@@ -155,7 +155,7 @@ class ServidorWeb:
         else:
             modelo = ChatConsola.MODELOS[nombre]()
         self.agente.cambiar_modelo(modelo)
-        extra = " (respuesta en streaming; no usa las herramientas)" if nombre == "llm" else ""
+        extra = " (respuesta en streaming; usa herramientas y skills)" if nombre == "llm" else ""
         return {"ok": True, "modelo": modelo.nombre, "mensaje": f"✔ Modelo cambiado a {modelo.__class__.__name__}{extra}"}
 
     def nueva_conversacion(self):

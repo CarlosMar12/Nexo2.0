@@ -242,7 +242,7 @@ class VentanaChat:
         else:
             modelo = ChatConsola.MODELOS[nombre]()
         self._agente.cambiar_modelo(modelo)
-        extra = " (respuesta en streaming; no usa las herramientas)" if nombre == "llm" else ""
+        extra = " (respuesta en streaming; usa herramientas y skills)" if nombre == "llm" else ""
         self._nota(f"✔ Modelo cambiado a {modelo.__class__.__name__}{extra}")
 
     # Borra la pantalla y empieza una conversación nueva.

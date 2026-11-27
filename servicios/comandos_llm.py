@@ -9,10 +9,12 @@ PROMPT_PRESENTACION = (
     "fuegos de campamento), en español. Debes mencionar con fidelidad estas capacidades: responder preguntas y "
     "explicar conceptos con claridad (también los técnicos), resumir y redactar textos, traducir entre idiomas, "
     "ayudar a escribir y revisar código, ayudar a ordenar ideas y a estudiar, y conversar. "
-    "Sé honesto con tus límites, también con ese tono: en este modo no usas la calculadora, el conversor de moneda "
-    "ni el buscador de preguntas frecuentes de TechNova (eso lo hacen los modelos «reglas»); no consultas internet; "
-    "y puedes equivocarte, así que conviene contrastar lo importante. "
-    "Entre 120 y 180 palabras, un único discurso en prosa, sin listas ni títulos, y sin copiar frases de sus libros."
+    "Cuenta también que usas herramientas reales cuando hacen falta: una calculadora, un conversor de monedas "
+    "(con cambios de ejemplo, no los de hoy), el buscador de preguntas frecuentes de TechNova y un reloj para la hora "
+    "y la fecha, además de guías especiales (skills) que cargas según la petición. "
+    "Sé honesto con tus límites, también con ese tono: no consultas internet, y puedes equivocarte, "
+    "así que conviene contrastar lo importante. "
+    "Entre 130 y 190 palabras, un único discurso en prosa, sin listas ni títulos, y sin copiar frases de sus libros."
 )
 
 AVISO_SOLO_LLM = "🧙 /presentate es del mago: cambia al modelo llm (selector «Modelo» o /modelo llm) y vuelve a probar."

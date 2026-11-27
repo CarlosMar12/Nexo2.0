@@ -1,7 +1,9 @@
 import pytest
 
 from dominio.excepciones import ArgumentosInvalidos
-from dominio.herramientas import BuscadorFAQ, Calculadora, ConversorMoneda, Herramienta
+from datetime import datetime
+
+from dominio.herramientas import BuscadorFAQ, Calculadora, ConversorMoneda, Herramienta, Reloj
 
 
 def test_heredan_de_herramienta():
@@ -42,3 +44,20 @@ def test_buscador_faq(pregunta, esperado):
 
 def test_buscador_faq_sin_resultado():
     assert BuscadorFAQ().ejecutar(pregunta="xyz") == "No encontrado"
+
+
+def _reloj(*fecha):
+    return Reloj(lambda: datetime(*fecha))
+
+
+def test_reloj_dice_hora_y_fecha():
+    assert _reloj(2026, 11, 27, 20, 5).ejecutar() == "Son las 20:05 del viernes 27 de noviembre de 2026."
+
+
+@pytest.mark.parametrize("hora,verbo", [(1, "Es la"), (13, "Es la"), (0, "Son las"), (12, "Son las"), (21, "Son las")])
+def test_reloj_concuerda_el_verbo(hora, verbo):
+    assert _reloj(2026, 1, 5, hora, 0).ejecutar().startswith(f"{verbo} ")
+
+
+def test_reloj_por_defecto_usa_el_reloj_del_sistema():
+    assert Reloj().ejecutar().startswith(("Son las", "Es la"))

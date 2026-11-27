@@ -10,7 +10,7 @@ class ChatConsola:
 
     # Recibe el agente y lo opcional; entrada y salida se pueden cambiar en las pruebas.
     def __init__(self, agente, repositorio=None, registro_uso=None,
-                 entrada=input, salida=print, modelo_llm=None, registro_llm=None, escribir=None):
+                 entrada=input, salida=print, modelo_llm=None, registro_llm=None, escribir=None, skills=None):
         self._agente = agente
         self._repositorio = repositorio
         self._registro = registro_uso
@@ -19,11 +19,13 @@ class ChatConsola:
         self._escribir = escribir or (lambda texto: print(texto, end="", flush=True))
         self._fabrica_llm = modelo_llm      # función(al_fragmento, al_reintentar) -> ModeloLLM, o None
         self._registro_llm = registro_llm
+        self._skills = skills               # CatalogoSkills para el comando /skills (opcional)
         self._linea_abierta = False         # True mientras se está escribiendo una respuesta en streaming
         self._streameado = False            # True si el turno actual se mostró en streaming
         self._activo = False
         self._comandos = {
             "/herramientas": self._cmd_herramientas,
+            "/skills": self._cmd_skills,
             "/modelo": self._cmd_modelo,
             "/salir": self._cmd_salir,
             "/historial": self._cmd_historial,
@@ -127,6 +129,14 @@ class ChatConsola:
         for linea in self._agente.listar_herramientas():
             self._salida(linea)
 
+    # /skills: lista las skills (guías) que el modelo llm puede cargar.
+    def _cmd_skills(self, _):
+        if self._skills is None or not len(self._skills):
+            self._salida("No hay skills: crea archivos .md en la carpeta skills/ (mira docs/pasos/PASO_14.md).")
+            return
+        for skill in self._skills.todas():
+            self._salida(str(skill))
+
     # /modelo eco|reglas|llm: cambia de modelo.
     def _cmd_modelo(self, argumento):
         nombre = argumento.lower()
@@ -149,7 +159,7 @@ class ChatConsola:
         modelo = self._fabrica_llm(self._mostrar_fragmento, self._avisar_reintento)
         self._agente.cambiar_modelo(modelo)
         self._salida(f"✔ Modelo cambiado a {modelo.__class__.__name__} "
-                     "(respuesta en streaming; no usa las herramientas)")
+                     "(respuesta en streaming; usa herramientas y skills)")
 
     # /presentate: el modelo llm se presenta al estilo de Tolkien contando lo que puede hacer (solo con el modelo llm).
     def _cmd_presentate(self, _):

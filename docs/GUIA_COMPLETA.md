@@ -273,6 +273,8 @@ LLM_API_URL=https://api.groq.com/openai/v1/chat/completions
 LLM_MODELO=openai/gpt-oss-120b
 LLM_MAX_TOKENS=1024
 LLM_REASONING_EFFORT=low
+LLM_HERRAMIENTAS=si
+NEXO_LIMITE_CONVERSACION=2000
 LLM_PRECIO_ENTRADA_1K=0.00015
 LLM_PRECIO_SALIDA_1K=0.0006
 LLM_MONEDA=USD
@@ -281,6 +283,8 @@ LLM_MONEDA=USD
   Con el límite antiguo de 150 tokens puede gastarlo todo pensando y devolver una respuesta vacía (NEXO lo detecta y te dice que lo subas).
 - **`LLM_REASONING_EFFORT`:** `low` (rápido y barato), `medium` o `high`. NEXO también pide no recibir el pensamiento (`include_reasoning: false`);
   los tokens se gastan igual. Déjalo vacío si cambias a un modelo que no sea de razonamiento.
+- **`LLM_HERRAMIENTAS`:** `si` (por defecto) deja que el modelo use la calculadora, el reloj, la FAQ y las skills; `no` lo convierte en un chat simple (útil si tu modelo da error 400 con herramientas).
+- **`NEXO_LIMITE_CONVERSACION`:** tokens (estimados) que guarda una conversación antes de resumir lo antiguo (2000 por defecto; las skills ocupan ~150 cada una).
 - **Precios:** son orientativos (0,15 $ / 0,60 $ por millón de tokens de entrada / salida); verifícalos en <https://groq.com/pricing>.
 - Para otro proveedor compatible con OpenAI cambia `LLM_API_URL`, `LLM_MODELO` y `LLM_CAMPO_LIMITE=max_tokens`. **No lo he probado.**
 - **Seguridad:** `.env` está en `.gitignore`, no lo subas ni lo compartas. Si se filtra una clave, bórrala en la consola de Groq y crea otra.
@@ -325,7 +329,7 @@ python probar_llm.py "Cuéntame algo largo sobre los tokens"
 ### 5.2 Chat con el LLM
 ```text
 tú > /modelo llm
-✔ Modelo cambiado a ModeloLLM (respuesta en streaming; no usa las herramientas)
+✔ Modelo cambiado a ModeloLLM (respuesta en streaming; usa herramientas y skills)
 tú > Explica en una frase qué es un token
 NEXO > Un token es un fragmento de texto (palabra o parte de ella) que el modelo procesa…   ← aparece poco a poco
    🧮 28 tokens de entrada + 34 de salida
@@ -369,7 +373,7 @@ Imprime una tabla (pregunta | reglas | LLM), la media de milisegundos por modelo
 | 10 | ¿Cuánto es 15 / 0? | No he podido completar la operación. Error: No se puede dividir entre 0 |
 
 La columna del LLM **no la conozco**: la generarás tú. Lo previsible por el diseño (no por haberlo medido): el LLM responderá a la 8 y la 9, tardará más,
-gastará tokens y **no usará la calculadora** (no hay function calling), así que las preguntas 2 y 10 son donde más pueden diferir.
+gastará tokens y **decidirá él** si usa la calculadora (ahora tiene herramientas: Paso 14), así que las preguntas 2 y 10 son donde más puede variar de una ejecución a otra.
 Con eso rellenas `docs/CONCLUSIONES.md`.
 
 ### 5.5 Ventana de escritorio con el LLM
@@ -484,16 +488,19 @@ NEXO/
 ├─ requirements.txt  .gitignore  pytest.ini  README.md
 ├─ dominio/                 Lógica pura (sin E/S)
 │   ├─ mensaje.py  herramientas.py  excepciones.py
+│   ├─ skills.py            Skill, CatalogoSkills y la herramienta usar_skill
 │   ├─ modelos.py           ModeloEco, ModeloReglas y ModeloLLM
 │   ├─ validacion.py        validar_peticion(...)
 │   └─ uso.py               UsoLLM, Tarifa, estimar_tokens
 ├─ servicios/
 │   ├─ agente.py            Bucle modelo ↔ herramientas
+│   ├─ instrucciones.py     Mensaje de sistema del modelo llm (quién es NEXO + lista de skills)
 │   └─ comparador.py        Mismas preguntas a varios agentes
 ├─ persistencia/
 │   ├─ repositorio_conversaciones.py   /guardar
 │   ├─ registro_uso.py                 datos/uso.csv (herramientas)
-│   └─ registro_uso_llm.py             datos/uso_llm.csv (tokens y coste)
+│   ├─ registro_uso_llm.py             datos/uso_llm.csv (tokens y coste)
+│   └─ repositorio_skills.py           lee skills/*.md
 ├─ presentacion/
 │   ├─ chat_consola.py      Consola
 │   ├─ chat_tkinter.py      Ventana de escritorio
@@ -501,9 +508,10 @@ NEXO/
 │   ├─ web/                 index.html · estilo.css · nexo.js (robot SVG animado)
 │   ├─ avatar.py            Robot dibujado con formas
 │   └─ maquina_chat.py      Estados del robot + efecto máquina de escribir (versión Tkinter)
+├─ skills/                  Guías (.md) que el modelo llm carga con usar_skill; añade las tuyas
 ├─ tests/                   Pruebas (espejo de las carpetas anteriores)
 ├─ datos/                   Se crea sola; NO se sube a Git
-└─ docs/                    Esta guía, CONCLUSIONES.md, diagrama y pasos/PASO_1 … PASO_12
+└─ docs/                    Esta guía, CONCLUSIONES.md, diagrama y pasos/PASO_1 … PASO_14
 ```
 Regla de capas: `dominio` no depende de nadie; la E/S (`print`, `input`, ventanas) solo está en `presentacion/` y en los scripts de la raíz.
 
@@ -527,12 +535,14 @@ Cada paso se puede entender y probar por separado. Todos tienen su archivo en `d
 | [10](pasos/PASO_10.md) | Versión web con robot animado | `python main.py --web` · `pytest tests/presentacion/test_servidor_web.py` |
 | [11](pasos/PASO_11.md) | Conectar con Groq (`openai/gpt-oss-120b`) | `python verificar.py --llm` |
 | [12](pasos/PASO_12.md) | Personajes por modelo, voz de mago, modo admin y `/presentate` | `python main.py --web` · `pytest tests/presentacion/test_web_personajes.py` |
+| [13](pasos/PASO_13.md) | Añadir una herramienta (el reloj) | `python main.py` → «qué hora es» |
+| [14](pasos/PASO_14.md) | El modelo llm usa herramientas y skills (function calling) | `python verificar.py --llm` · `pytest tests/dominio/test_llm_herramientas.py` |
 
 ---
 
 ## 11. Límites conocidos (honestidad)
 
-- El modelo `llm` **no usa las herramientas** (calculadora, conversor, FAQ): no hay *function calling*.
+- El modelo `llm` usa herramientas y skills (*function calling*), pero **eso tampoco se ha probado contra Groq real** (solo con clientes falsos que imitan su formato): empieza por `python verificar.py --llm`. El modelo decide si usa una herramienta; puede no hacerlo. Más límites en [PASO_14](pasos/PASO_14.md).
 - **Nunca se ha ejecutado contra una API real** durante la construcción (sin red ni clave); todo se probó con clientes falsos.
   La primera ejecución real es tuya (`python verificar.py --llm`). Lo de Groq está escrito según su documentación, **sin comprobarlo con su servidor**:
   el campo `max_completion_tokens`, `reasoning_effort`, `include_reasoning: false` y la lectura del uso de tokens (`usage` y el antiguo `x_groq.usage`). Si Groq rechaza alguno, el apartado 8 dice qué variable cambiar.
@@ -545,7 +555,7 @@ Cada paso se puede entender y probar por separado. Todos tienen su archivo en `d
 - Los límites del plan gratuito de Groq cambian: consúltalos en tu consola; NEXO no los conoce, solo reacciona a los `429`/`413`.
 - `docs/CONCLUSIONES.md` tiene huecos `[COMPLETAR]` que solo puedes rellenar con tus mediciones.
 - Falta el **ejercicio 6** de la guía (cuaderno del Tema 2: BPE, softmax, top-k/p): no lo he visto y no está hecho.
-- La imagen `diagrama_clases_NEXO.drawio` es la del Nivel 3; el bloque Mermaid del README sí incluye las clases del Tema 2.
+- `docs/diagrama_clases_NEXO.drawio` es el diagrama editable del Nivel 3; `docs/diagrama_clases.png` y el bloque Mermaid del README incluyen también el Tema 2 y el Paso 14.
 
 ---
 

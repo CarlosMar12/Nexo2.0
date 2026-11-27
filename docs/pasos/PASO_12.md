@@ -16,7 +16,7 @@
 El mensaje que ves en la pantalla es `/presentate`, pero al LLM se le envía una instrucción más larga (`PROMPT_PRESENTACION`):
 que se presente como NEXO con voz de anciano mago, que escriba como lo haría Tolkien (prosa épica y solemne, en español, sin copiar frases de sus libros),
 que mencione lo que de verdad hace (responder y explicar, resumir y redactar, traducir, ayudar con código, ordenar ideas, conversar) **y sus límites**
-(en este modo no usa la calculadora, el conversor ni el buscador de FAQ; no consulta internet; puede equivocarse). Así la presentación no promete lo que NEXO no hace.
+(no consulta internet; puede equivocarse; el conversor usa cambios de ejemplo). Desde el [Paso 14](PASO_14.md) también cuenta que usa herramientas (calculadora, conversor, FAQ, reloj) y skills. Así la presentación no promete lo que NEXO no hace.
 Con `reglas` o `eco` el comando solo avisa de que es del mago y no llama a nadie.
 
 ## Qué deberías ver

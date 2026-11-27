@@ -129,6 +129,8 @@ comprueba que no hay claves `sk-...` ni `gsk_...` en el repositorio. `LLM_API_UR
 | `LLM_MODELO` | Modelo | `openai/gpt-oss-120b` |
 | `LLM_MAX_TOKENS` | Límite de salida. **`gpt-oss` es un modelo de razonamiento: piensa antes de responder y ese pensamiento gasta este límite** | `1024` (con 150 puede devolver respuesta vacía) |
 | `LLM_REASONING_EFFORT` | Cuánto piensa: `low`, `medium`, `high`. Vacío = no se envía | `low` (más rápido y barato) |
+| `LLM_HERRAMIENTAS` | `si`/`no`: que el modelo llm use herramientas y skills (`no` = chat simple) | `si` |
+| `NEXO_LIMITE_CONVERSACION` | Tokens (estimados) que guarda una conversación antes de resumir lo antiguo | `2000` |
 | `LLM_PRECIO_ENTRADA_1K` · `LLM_PRECIO_SALIDA_1K` · `LLM_MONEDA` | Precios por 1000 tokens para el coste de `uso_llm.csv` | Orientativo: `0.00015` · `0.0006` · `USD` (verifica en <https://groq.com/pricing>) |
 | `LLM_CAMPO_LIMITE` | Nombre del campo del límite en la petición (avanzado) | `max_completion_tokens` (o `max_tokens` en otros proveedores) |
 
@@ -150,8 +152,9 @@ al superarlos la API responde `429` (NEXO reintenta hasta 5 veces) o `413` si un
 | `Tarifa` | `coste = (entrada·precio_entrada + salida·precio_salida) / 1000`. Sin precios en `.env` solo cobra la salida a 0,008 €/1000 tokens (fórmula del material); `.env.example` trae los precios orientativos de gpt-oss-120b en Groq. |
 | `Comparador` | Mismas preguntas a varios agentes; guarda respuestas, tiempos, tokens y errores en listas. |
 
-Limitaciones conocidas: el `ModeloLLM` **no usa las herramientas** (no hay function calling) y el registro usa
-`datos/uso_llm.csv`, distinto de `datos/uso.csv` (herramientas) para no mezclar columnas.
+El `ModeloLLM` **usa herramientas y skills de verdad** (function calling): decide él cuándo llamar a la calculadora, el conversor, la FAQ, el reloj
+o a `usar_skill` (guías en `skills/*.md`). Se desactiva con `LLM_HERRAMIENTAS=no`. Detalles, pruebas y límites: [`docs/pasos/PASO_14.md`](docs/pasos/PASO_14.md).
+El registro usa `datos/uso_llm.csv`, distinto de `datos/uso.csv` (herramientas) para no mezclar columnas.
 
 > Los archivos que genera NEXO (`datos/uso.csv`, `uso_llm.csv`, `comparacion.csv`, conversaciones) se guardan siempre en `datos/` **dentro de la carpeta del proyecto**, lo lances desde donde lo lances (con la variable `NEXO_DATOS` puedes elegir otra carpeta).
 
@@ -159,6 +162,8 @@ Limitaciones conocidas: el `ModeloLLM` **no usa las herramientas** (no hay funct
 - Cada modelo tiene su personaje: **robot azul** (`reglas`), **piedra hueca** que hace eco (`eco`) y **mago** (`llm`).
 - El mago es **blanco con temperatura 0 y gris con temperatura 1**, y con el modelo `llm` **habla con voz grave y lenta** (la síntesis de voz de tu navegador; botón «🔊 Voz del mago» para silenciarla).
 - **3 clics sobre el personaje** abren el **modo admin**: barra de temperatura (0–1), máx. tokens y reasoning effort (`low`/`medium`/`high`). No es una contraseña: el servidor valida los valores.
+- Modelo `reglas`: además de calcular, convertir y FAQ, **dice la hora y la fecha** («qué hora es»). Cómo añadir más herramientas: [`docs/pasos/PASO_13.md`](docs/pasos/PASO_13.md).
+- Modelo `llm`: elige él mismo las herramientas y carga **skills** (`skills/*.md`: explicar fácil, redactar correos, revisar código, atención al cliente, estilo Tolkien). Cómo crear una: [`docs/pasos/PASO_14.md`](docs/pasos/PASO_14.md).
 - `/presentate` (modelo `llm`): presentación en prosa al estilo de Tolkien. Detalles y límites: [`docs/pasos/PASO_12.md`](docs/pasos/PASO_12.md).
 
 ### Interfaz gráfica (opcional)
@@ -180,27 +185,50 @@ porque no tiene contraseña y con el modelo `llm` gasta saldo: **no lo expongas 
 ### Ejemplo de salida (formato; sustituye por tu ejecución real)
 ```text
 tú > /modelo llm
-✔ Modelo cambiado a ModeloLLM (respuesta en streaming; no usa las herramientas)
+✔ Modelo cambiado a ModeloLLM (respuesta en streaming; usa herramientas y skills)
 tú > Explica en una frase qué es un token
 NEXO > Un token es un fragmento de texto que el modelo procesa…
    🧮 28 tokens de entrada + 34 de salida
 tú > /stats
 🧠 LLM: 1 peticiones · 28 tokens de entrada · 34 de salida · coste 0.000025 USD
 ```
-**Guía completa (instalar, probar y qué deberías ver): [`docs/GUIA_COMPLETA.md`](docs/GUIA_COMPLETA.md) · en PDF: `docs/GUIA_COMPLETA.pdf`.** Documentación paso a paso: `docs/pasos/PASO_1.md` … `PASO_12.md`. Conclusiones de la comparación: `docs/CONCLUSIONES.md`.
+#### Salida real de `python comparar_modelos.py` (ejecución propia, LLM **sin** herramientas, antes del Paso 14)
+```text
+ # Pregunta                                 | Reglas                                                     | LLM
+ 1 Hola, ¿quién eres?                       | ¡Hola! Soy NEXO, ¿en qué te ayudo?                         | ¡Hola! Soy ChatGPT, un modelo de inteligencia artificial …
+ 2 ¿Cuánto es 12 x 8?                       | El resultado es 12 * 8 = 96. ¿Necesitas algo más?          | 96.
+ 3 Convierte 100 USD a EUR                  | 100 USD = 92.00 EUR.                                       | Lo siento, pero no tengo acceso a datos en tiempo real, p…
+ 4 ¿Cuánto tarda el envío de un pedido?     | Según nuestra información: Los envíos tardan 24-48 h en p… | El tiempo de envío depende de varios factores, como el de…
+ 5 ¿Cómo puedo devolver un producto?        | Según nuestra información: Tienes 30 días para devolver e… | ¡Claro! A continuación tienes una guía paso a paso para d…
+ 6 ¿Cuál es el horario de atención?         | Según nuestra información: Atendemos de lunes a viernes d… | ¡Claro! Nuestro horario de atención es de **lunes a viern…
+ 7 ¿Qué métodos de pago aceptáis?           | Según nuestra información: Aceptamos tarjeta, Bizum y Pay… | ¡Hola! 😊 Aceptamos varios métodos de pago para que elijas…
+ 8 Explica en una frase qué es un token en… | No estoy seguro, ¿puedes reformularlo?                     | Un token es la unidad básica de texto (palabra, subpalabr…
+ 9 Recomiéndame un portátil para programar  | No estoy seguro, ¿puedes reformularlo?                     | ¡Claro! Elegir un portátil para programar depende de vari…
+10 ¿Cuánto es 15 / 0?                       | No he podido completar la operación. Error: No se puede d… | Dividir cualquier número entre cero no está definido en m…
+
+reglas: 0.3 ms de media · 0 errores de 10
+llm: 1042.8 ms de media · 0 errores de 10
+```
+Los datos de esa ejecución están en [`docs/evidencias/`](docs/evidencias/) (`comparacion_sin_herramientas.csv` y el registro de tokens y coste `uso_llm.csv`).
+
+Con las herramientas del Paso 14 el LLM se presenta como NEXO y consulta la calculadora, el conversor y la FAQ; vuelve a ejecutar el script para obtener esa segunda columna.
+
+**Guía completa (instalar, probar y qué deberías ver): [`docs/GUIA_COMPLETA.md`](docs/GUIA_COMPLETA.md) · en PDF: `docs/GUIA_COMPLETA.pdf`.** Documentación paso a paso: `docs/pasos/PASO_1.md` … `PASO_14.md`. Conclusiones de la comparación: `docs/CONCLUSIONES.md`.
 
 ### Uso de la IA en el Tema 2
 La integración del LLM (configuración, validación, reintentos, streaming, registro de uso, comparador y sus
 pruebas) se generó con Claude siguiendo una guía paso a paso y adaptándola a la arquitectura del proyecto.
+Con Claude también se hicieron la versión web (personajes, voz y modo admin), la herramienta `reloj`, el
+*function calling* y las skills del modelo llm (Pasos 12 a 14) y la documentación de `docs/`.
 Las pruebas se escribieron con clientes HTTP falsos, así que no gastan dinero ni necesitan internet.
 
 ## Diagrama de clases
 
 Solo aparecen los métodos públicos principales. Los detalles están en el código de cada clase.
 
-(La imagen `.drawio` es la del Nivel 3; el bloque Mermaid de abajo ya incluye las clases del Tema 2.)
+![Diagrama de clases de NEXO](docs/diagrama_clases.png)
 
-![Diagrama de clases de NEXO](\\wsl.localhost\Ubuntu\home\carlo\ProgramacionIA\RA1\.venv\NEXO/diagrama_clases_NEXO.drawio)
+(`docs/diagrama_clases_NEXO.drawio` es el diagrama editable del Nivel 3; la imagen de arriba y el bloque Mermaid de abajo incluyen también las clases del Tema 2 y del Paso 14: LLM, herramientas con esquema, skills.)
 
 <details>
 <summary>Código Mermaid (GitHub lo dibuja; también se puede pegar en mermaid.live)</summary>
@@ -249,6 +277,7 @@ classDiagram
     class Calculadora
     class ConversorMoneda
     class BuscadorFAQ
+    class Reloj
     class RepositorioConversaciones {
         +guardar(conversacion)
         +cargar(id_conv) Conversacion
@@ -283,6 +312,7 @@ classDiagram
     Herramienta <|-- Calculadora
     Herramienta <|-- ConversorMoneda
     Herramienta <|-- BuscadorFAQ
+    Herramienta <|-- Reloj
 
     RepositorioConversaciones ..> Conversacion : guarda / carga
 
@@ -318,6 +348,30 @@ classDiagram
     class PeticionInvalida
     class ErrorConfiguracion
 
+    %% --- Paso 14: herramientas y skills para el LLM ---
+    class UsarSkill {
+        +ejecutar(nombre) str
+    }
+    class Skill {
+        +nombre : str
+        +descripcion : str
+        +instrucciones : str
+    }
+    class CatalogoSkills {
+        +todas() list
+        +obtener(nombre) Skill
+    }
+    class RepositorioSkills {
+        +cargar() CatalogoSkills
+    }
+    Herramienta : +parametros dict
+    Herramienta : +esquema() dict
+    Mensaje : +llamada dict
+    Herramienta <|-- UsarSkill
+    UsarSkill --> CatalogoSkills
+    CatalogoSkills o-- Skill
+    RepositorioSkills ..> CatalogoSkills : crea
+
     Modelo <|-- ModeloLLM
     ModeloLLM ..> UsoLLM : informa
     ModeloLLM --> RegistroUsoLLM
@@ -331,7 +385,7 @@ classDiagram
 </details>
 
 **Cómo leerlo:**
-- **Herencia** (`<|--`): los 3 tipos de herramienta, los 2 modelos y las 4 excepciones heredan de su clase base. El agente usa herramientas y modelos a través de la base, sin saber cuál es cuál (polimorfismo).
+- **Herencia** (`<|--`): las 5 herramientas (calculadora, conversor, FAQ, reloj y `usar_skill`), los 3 modelos (eco, reglas, llm) y las excepciones heredan de su clase base. El agente usa herramientas y modelos a través de la base, sin saber cuál es cuál (polimorfismo).
 - **Composición** (`*--`): el `Agente` crea **su** `Conversacion`, y la `Conversacion` está formada por `Mensaje`s.
 - **Agregación** (`o--`): el `Agente` usa herramientas que se crean **fuera**, en `main.py`.
 - **Asociación** (`-->`): una clase guarda una referencia a otra.

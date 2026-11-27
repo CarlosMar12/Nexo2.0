@@ -1,0 +1,9 @@
+.venv/
+datos/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env
+
+# Archivos que Windows crea al copiar desde internet a WSL (no son del proyecto)
+*Zone.Identifier
