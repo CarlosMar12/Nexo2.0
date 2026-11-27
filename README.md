@@ -395,12 +395,17 @@ classDiagram
 ## Nivel alcanzado y uso de la IA
 
 - Nivel alcanzado: 3, con los retos 4 (varias herramientas), 5 (pytest) y 6 (resumen automático).
+- Tema 2: conexión con un LLM real (Groq, `openai/gpt-oss-120b`) con streaming, reintentos, registro de tokens y coste, y comparación entre `ModeloReglas` y `ModeloLLM` (`docs/CONCLUSIONES.md`). Después se añadió, también con la IA, una versión web, la herramienta `reloj` y que el modelo llm use herramientas y skills (Pasos 12 a 14).
 - Uso de la IA (asistente: Claude Code y ChatGPT(pruebas)):
   - El código del proyecto se generó con la IA a partir del enunciado.
   - El diagrama de clases: la IA hizo una primera versión detallada y después, a petición nuestra, una versión simplificada.El cual modificamos despues de hacer el nivel 3 con la IA
   - Los comentarios de una línea encima de cada función los añadió la IA.
   - Utilice otra IA a la que le pase solo el PDF y le dije el nivel alcanzado para hacer pruebas
   - Le pedi a la IA modificaciones despues de hacer tests debido a errores en FAQs sobre todo
+  - Para el Tema 2 y lo posterior usé Claude: le pedí los pasos uno a uno, con la explicación de qué hace cada paso y cómo probarlo.
+  - Claude generó el código del Tema 2 (configuración, validación, reintentos, streaming, registro de uso y comparador), la versión web con los personajes, la voz y el modo admin, la herramienta `reloj`, el *function calling* y las skills, además de los tests y la documentación (`README.md`, `docs/` y la guía en PDF).
+  - Claude no tiene acceso a mi clave ni a la API real: las ejecuciones contra Groq (`verificar.py --llm`, `comparar_modelos.py`) las hice yo, y las conclusiones de `docs/CONCLUSIONES.md` las redactó Claude a partir de los CSV de mi ejecución (`docs/evidencias/`).
+  - Claude también revisó este repositorio y subió la limpieza y las correcciones (archivos sobrantes, enlace roto del diagrama).
 
  
 
